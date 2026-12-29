@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Jajan SD</title>
+<style>
+:root{--ink:#332c23;--paper:#fffdf7;--line:#e5edf5;--accent:#d97757;--green:#527b62}
+*{box-sizing:border-box}body{margin:0;padding:22px 12px;background:#e9e2d0;color:var(--ink);font-family:Segoe UI,Tahoma,sans-serif}
+.wrap{max-width:980px;margin:auto}.notebook{background:repeating-linear-gradient(to bottom,var(--paper) 0,var(--paper) 31px,var(--line) 32px);border:2px solid #d5c7a9;border-radius:16px;box-shadow:0 10px 25px #0002;padding:26px 26px 30px 52px;position:relative;overflow:hidden}
+.notebook:before{content:"";position:absolute;top:0;bottom:0;left:36px;width:2px;background:#f2a6a6}.holes{position:absolute;top:22px;bottom:22px;left:8px;display:flex;flex-direction:column;justify-content:space-around}.holes i{width:17px;height:17px;border-radius:50%;background:#e9e2d0;border:2px solid #c9bda6}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0;font-size:clamp(24px,4vw,34px)}h2{font-size:20px;margin:8px 0 12px}
+.sub{color:#746b5e;margin:5px 0 18px}.panel{background:#fffefaee;border:1px solid #e4d9c4;border-radius:12px;padding:16px;margin:16px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,button{font:inherit;padding:10px 12px;border-radius:9px;border:1px solid #cfc4b2}input{background:white;max-width:100%}
+button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.danger{background:#f8e4e0;color:#8c3025}button.small{padding:6px 9px;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}
+.profiles,.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.profile,.package{background:#fff;border:1px solid #e3d8c5;border-radius:12px;padding:14px}.profile.active{outline:3px solid #e8b18d}.profile h3,.package h3{margin:0 0 7px}
+.balance{font-size:24px;font-weight:800;color:var(--green)}.muted{color:#756e64;font-size:13px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#f5eddf;font-size:12px}
+.history{width:100%;border-collapse:collapse;font-size:14px}.history th,.history td{text-align:left;padding:8px;border-bottom:1px solid #e6dece}.history-wrap{overflow-x:auto}.hidden{display:none!important}
+.question{background:#fff;border:1px solid #e3d8c5;border-radius:10px;padding:14px;margin:12px 0}.options{display:grid;gap:8px;margin-top:10px}.options label{display:block;padding:9px;border:1px solid #ddd3c4;border-radius:8px;cursor:pointer}.quiz-result{background:#edf5ec;padding:14px;border-radius:10px;margin-top:12px}
+.notice{background:#fff4d9;border-left:4px solid #d5a43b;padding:10px 12px;border-radius:6px;font-size:14px}.level-card .muted{margin:5px 0 10px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:12px}
+.mode-btn{width:100%;min-height:76px;text-align:left;background:#f4e7d5;border:2px solid #d9cbb5}
+.mode-btn .mode-name{display:block;font-size:16px}.mode-btn .mode-info{display:block;font-size:12px;font-weight:400;margin-top:5px}
+.mode-btn.done{background:#dcefe0;border-color:#6b9c75;color:#245b32}
+.mode-btn.bonus{background:#f4e6ff;border-color:#ad80c7;color:#62327d}
+.mode-btn:disabled{background:#e7e7e7;border-color:#d0d0d0;color:#777;opacity:1;cursor:not-allowed}
+.status-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#756e64;margin-top:12px}
+.status-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+@media(max-width:600px){.notebook{padding:20px 14px 24px 40px}.notebook:before{left:29px}.holes{left:5px}.history{min-width:520px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body><div class="wrap"><main class="notebook">
+<div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header><div><h1>📚 Kuis Jajan SD</h1><p class="sub">Pilih pelajaran, tentukan BAB, raih nilai dan kumpulkan poin jajan.</p></div><span class="tag">Edisi online • GitHub Pages + Supabase</span></header>
+
+<section class="panel" id="authPanel">
+ <h2>🔐 Akun Kuis Jajan SD</h2>
+ <p class="muted">Masuk atau buat akun untuk menyimpan profil, poin, dan progres secara online.</p>
+ <div class="row" style="margin-bottom:10px">
+  <input id="authUsername" maxlength="30" autocomplete="username" placeholder="Username">
+  <input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Password (minimal 6 karakter)">
+ </div>
+ <div class="row">
+  <button class="primary" id="loginBtn">Masuk</button>
+  <button id="registerBtn">Buat akun</button>
+ </div>
+ <p class="muted" id="authStatus">Buat akun satu kali. Gunakan username dan password yang sama saat login dari perangkat lain.</p>
+</section>
+<div id="appShell" class="hidden">
+<section class="panel"><h2>👧 Pilih Profil Pemain</h2><div id="profiles" class="profiles"></div><div class="row" style="margin-top:12px"><input id="newProfileName" maxlength="30" placeholder="Nama pemain baru"><button class="primary" id="addProfileBtn">＋ Tambah Profil</button></div><p class="muted">Setiap profil mempunyai poin, progres level, dan riwayat masing-masing. Data tersimpan di akun online dan dapat dibuka dari perangkat lain.</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>⭐ Poin Jajan</h2><span id="activeLabel" class="tag">Belum memilih profil</span></div><div class="balance" id="balance">0 poin</div><p class="muted">Hadiah setiap kuis sama dengan nilai akhir. Contoh: nilai 85 mendapat 85 poin.</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2 id="selectionTitle">📚 Pilih Kelas</h2><div class="row"><button id="backClassesBtn" class="small hidden">Kembali ke kelas</button><button id="backSubjectsBtn" class="small hidden">Kembali ke pelajaran</button></div></div><p class="muted" id="selectionHelp">Pilih kelas terlebih dahulu.</p><div id="classes" class="packages"></div><div id="subjects" class="packages hidden"></div><div id="levels" class="packages hidden"></div></section>
+<section id="gamePanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h2 id="gameTitle">Kuis</h2><button id="closeGameBtn" class="small">Tutup kuis</button></div><div id="quizContent"></div><button id="submitQuizBtn" class="primary">Periksa Jawaban</button><div id="quizResult" class="hidden"></div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>🧾 Riwayat Poin</h2><button id="clearHistoryBtn" class="small danger">Hapus riwayat profil ini</button></div><div class="history-wrap"><table class="history"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Nilai</th><th>Poin</th><th>Total Poin</th></tr></thead><tbody id="historyBody"><tr><td colspan="5">Pilih profil untuk melihat riwayat.</td></tr></tbody></table></div></section>
+<section class="panel"><h2>💾 Cadangan Data</h2><div class="row"><button id="exportBtn">Ekspor cadangan JSON</button><label class="row">Impor cadangan <input id="importFile" type="file" accept=".json,application/json"></label></div><p class="muted">Ekspor cadangan JSON secara berkala sebagai salinan tambahan data akun.</p></section>
+<section class="panel"><h2>📝 Cara menambah mata pelajaran dan soal</h2><ol>
+<li>Buka <code>index.html</code> menggunakan Notepad atau editor teks.</li>
+<li>Cari <code>const quizPackages = [</code> pada bagian <b>DAFTAR MATA PELAJARAN & LEVEL</b>.</li>
+<li>Setiap mata pelajaran berisi <code>subject</code> dan <code>levels</code>. Setiap level memiliki <code>modes</code>: <code>easy</code>, <code>normal</code>, dan <code>hard</code>.</li>
+<li>Isi masing-masing <code>questions</code> dengan soal. Target: Easy 15 soal, Normal 20 soal, Hard 30 soal.</li>
+<li>Bonus dibuat otomatis dengan mengambil 30 soal secara acak dari gabungan Easy, Normal, dan Hard pada level yang sama. Jangan menulis soal bonus secara terpisah.</li>
+<li>Format soal: <code>{question:"Pertanyaan",options:{A:"Pilihan A",B:"Pilihan B",C:"Pilihan C",D:"Pilihan D"},answer:"A"}</code>.</li>
+</ol><div class="notice"><b>Aturan progres:</b> Easy bernilai 100 poin, Normal 150, Hard 250, dan Bonus 500. Nilai Easy harus 100/100 untuk membuka Normal, Hard, dan Easy level berikutnya. Bonus terbuka setelah Normal dan Hard pada level yang sama selesai dikerjakan. Hadiah setiap mode hanya diberikan satu kali per profil; mengulang kuis tidak menggandakan poin.</div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><span class="muted" id="syncStatus">Data tersimpan online.</span><button class="small danger" id="logoutBtn">Keluar akun</button></div></section>
+</div>
+<footer>Kuis Jajan SD • Profil, poin, dan progres disimpan online melalui Supabase.</footer>
+</main></div>
+<script>
+// ============================================================
+// DAFTAR MATA PELAJARAN & SOAL
+// Isi easy: 15 soal, normal: 20 soal, hard: 30 soal.
+// Bonus otomatis mengambil 30 soal acak dari gabungan 3 mode.
+// ============================================================
+const quizPackages = [
+  { class: "kelas 4",
+    subject: "Matematika Kelas IV • Hlm. 1 - 166",
+    levels: [
+      {
+        title: "Level 1 - BAB 1 - 5",
+        description: "Bilangan Cacah, Pecahan, Pola, Pengukuran, dan Bangun Datar (s.d. Hlm. 166)",
+        modes: {
+          easy: {
+            questions: [
+              {
+                question: "Lambang bilangan dari \"tujuh ribu tiga puluh empat\" adalah ....",
+                options: { A: "7.340", B: "7.304", C: "7.034", D: "7.043" },
+                answer: "C"
+              },
+              {
+                question: "Pada bilangan 8.463, angka 4 menempati nilai tempat ....",
+                options: { A: "Ribuan", B: "Ratusan", C: "Puluhan", D: "Satuan" },
+                answer: "B"
+              },
+              {
+                question: "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 4.352 … 4.365 adalah ....",
+                options: { A: ">", B: "<", C: "=", D: "≥" },
+                answer: "B"
+              },
+              {
+                question: "Hasil dari 373 + 208 adalah ....",
+                options: { A: "571", B: "581", C: "671", D: "681" },
+                answer: "B"
+              },
+              {
+                question: "Kebun mangga Pak Joyo menghasilkan 765 buah mangga, namun 179 buah di antaranya busuk. Banyak mangga yang tersisa adalah ....",
+                options: { A: "586 buah", B: "596 buah", C: "686 buah", D: "696 buah" },
+                answer: "A"
+              },
+              {
+                question: "Sebuah koperasi sekolah membeli 8 pak pensil tulis. Jika setiap pak berisi 12 batang pensil, jumlah seluruh pensil adalah ....",
+                options: { A: "84 batang", B: "86 batang", C: "94 batang", D: "96 batang" },
+                answer: "D"
+              },
+              {
+                question: "Semua faktor dari bilangan 20 adalah ....",
+                options: { A: "1, 2, 4, 5, 10, dan 20", B: "1, 2, 3, 4, 5, dan 20", C: "2, 4, 5, 10, dan 20", D: "1, 4, 5, 10, dan 20" },
+                answer: "A"
+              },
+              {
+                question: "Pecahan yang senilai dengan 1/3 adalah ....",
+                options: { A: "1/6", B: "2/6", C: "3/6", D: "2/3" },
+                answer: "B"
+              },
+              {
+                question: "Bentuk persen dari pecahan desimal 0,35 adalah ....",
+                options: { A: "3,5%", B: "35%", C: "350%", D: "0,35%" },
+                answer: "B"
+              },
+              {
+                question: "Perhatikan pola bilangan berikut: 23, 18, 13, 8, … Bilangan yang tepat untuk mengisi titik-titik tersebut adalah ....",
+                options: { A: "5", B: "4", C: "3", D: "2" },
+                answer: "C"
+              },
+              {
+                question: "Sebuah tangki air berisi 2.225 liter air. Jika air dipompa keluar sebanyak 975 liter 325 ml, sisa air di dalam tangki adalah ....",
+                options: { A: "1.249 liter 675 ml", B: "1.250 liter 675 ml", C: "1.349 liter 675 ml", D: "1.350 liter 325 ml" },
+                answer: "A"
+              },
+              {
+                question: "Bangun segi banyak beraturan memiliki ciri-ciri berikut, kecuali ....",
+                options: { A: "Panjang semua sisinya sama", B: "Besar semua sudutnya sama", C: "Dibatasi oleh garis lengkung", D: "Jumlah simetri lipatnya sama dengan jumlah sudutnya" },
+                answer: "C"
+              },
+              {
+                question: "Segitiga yang ketiga sisinya tidak ada yang sama panjang disebut ....",
+                options: { A: "Segitiga sama kaki", B: "Segitiga sama sisi", C: "Segitiga siku-siku", D: "Segitiga sembarang" },
+                answer: "D"
+              },
+              {
+                question: "Segitiga yang memiliki salah satu sudut berukuran lebih dari 90° disebut ....",
+                options: { A: "Segitiga lancip", B: "Segitiga siku-siku", C: "Segitiga tumpul", D: "Segitiga sama sisi" },
+                answer: "C"
+              },
+              {
+                question: "Perhatikan ciri-ciri bangun segiempat berikut: (1) Memiliki 4 sisi yang sama panjang. (2) Memiliki 2 pasang sisi yang berhadapan sejajar. (3) Keempat sudutnya bukan sudut siku-siku. Bangun datar yang dimaksud adalah ....",
+                options: { A: "Persegi", B: "Persegi panjang", C: "Belah ketupat", D: "Trapesium" },
+                answer: "C"
+              }
+            ]
+          },
+          normal: {
+            questions: [
+              {
+                question: "Diketahui sebuah bilangan empat angka terdiri dari a ribuan, b ratusan, c puluhan, dan d satuan. Cara atau rumus yang tepat untuk menyusun (komposisi) nilai bilangan tersebut adalah ...",
+                options: { A: "(a + 1.000) + (b + 100) + (c + 10) + d", B: "(a × 1.000) + (b × 100) + (c × 10) + (d × 1)", C: "(a × 100) + (b × 10) + (c × 1) + d", D: "a + b + c + d × 1.000" },
+                answer: "B"
+              },
+              {
+                question: "Untuk menghitung hasil penjumlahan 131 + 321 menggunakan cara susun panjang, langkah penguraian dan pengelompokan yang benar adalah ...",
+                options: { A: "(100 + 300) + (30 + 20) + (1 + 1)", B: "(100 + 30 + 1) × (300 + 20 + 1)", C: "(1 + 3) + (3 + 2) + (1 + 1)", D: "(130 + 320) − (1 + 1)" },
+                answer: "A"
+              },
+              {
+                question: "Pada operasi pengurangan 241 − 129 dengan cara susun panjang, angka satuan 1 tidak bisa langsung dikurangi 9 (1 < 9). Cara yang tepat untuk menyelesaikannya adalah ...",
+                options: { A: "Menukar posisi bilangan menjadi 9 − 1", B: "Mengambil 1 ratusan dari 200 sehingga menjadi 100 + 1", C: "Mengambil 1 puluhan dari 40 sehingga menjadi (10 + 1) − 9", D: "Menambahkan 10 pada kedua bilangan sehingga menjadi 251 − 139" },
+                answer: "C"
+              },
+              {
+                question: "Ada 12 kotak donat dan setiap kotak berisi 4 donat. Cara mencari jumlah seluruh donat menggunakan perkalian cara panjang adalah ...",
+                options: { A: "(10 + 2) + (4 × 4)", B: "(10 × 4) + (2 × 4)", C: "(12 × 10) + (12 × 2)", D: "(10 × 2) + 4" },
+                answer: "B"
+              },
+              {
+                question: "Pada pembagian bersusun 48 : 4, langkah pertama yang harus dilakukan untuk mencari hasil baginya adalah ...",
+                options: { A: "Membagi angka satuan dengan pembagi (8 : 4), lalu hasilnya diletakkan di tempat satuan", B: "Mengalikan seluruh bilangan yang dibagi dengan pembagi (48 × 4)", C: "Mengurangkan bilangan yang dibagi dengan pembagi secara berulang dari belakang", D: "Membagi angka pada nilai tempat puluhan dengan pembagi (4 : 4), lalu hasilnya diletakkan di tempat puluhan" },
+                answer: "D"
+              },
+              {
+                question: "Bagaimana cara menentukan bahwa suatu bilangan merupakan faktor dari bilangan 20?",
+                options: { A: "Bilangan tersebut dapat membagi habis 20 dengan sisa pembagian sama dengan 0", B: "Bilangan tersebut merupakan hasil penjumlahan berulang dari angka 20", C: "Bilangan tersebut lebih besar daripada 20 dan merupakan bilangan genap", D: "Bilangan tersebut jika dikalikan 20 menghasilkan bilangan kelipatan 10" },
+                answer: "A"
+              },
+              {
+                question: "Karel membeli 2 kelereng setiap hari. Cara mencari banyak kelereng Karel pada hari ke-4 (kelipatan ke-4 dari 2) adalah ...",
+                options: { A: "4 + 2 atau 4 : 2", B: "2 + 2 + 2 + 2 atau 4 × 2", C: "2 × 2 × 2 × 2", D: "4 + 4 + 2" },
+                answer: "B"
+              },
+              {
+                question: "Cara yang benar untuk mencari pecahan yang senilai dengan 1/3 adalah ...",
+                options: { A: "Menjumlahkan pembilang dan penyebut dengan angka 2", B: "Mengalikan pembilang dengan 2 dan membagi penyebut dengan 2", C: "Mengalikan pembilang dan penyebut dengan bilangan yang sama (misalnya 2, 3, 4, …)", D: "Mengurangkan penyebut dengan pembilang lalu hasilnya dijadikan pembilang baru" },
+                answer: "C"
+              },
+              {
+                question: "Jika diketahui suatu bilangan desimal memiliki 2 angka di belakang koma (misalnya 0,25), cara mengubahnya menjadi pecahan biasa adalah ...",
+                options: { A: "Menuliskan angka di belakang koma sebagai pembilang dengan penyebut 10", B: "Menuliskan angka di belakang koma sebagai pembilang dengan penyebut 100", C: "Membagi angka di belakang koma dengan bilangan 100", D: "Mengalikan angka di belakang koma dengan bilangan 10" },
+                answer: "B"
+              },
+              {
+                question: "Cara langsung yang paling mudah untuk mengubah pecahan desimal perseratusan (seperti 0,36) menjadi bentuk persen (%) adalah ...",
+                options: { A: "Mengalikan desimal dengan 100% atau menggeser tanda koma dua kali ke kanan", B: "Membagi desimal dengan 100% atau menggeser tanda koma dua kali ke kiri", C: "Mengalikan desimal dengan 10% atau menggeser tanda koma satu kali ke kanan", D: "Menambahkan tanda % langsung di belakang angka desimal tanpa menggeser koma" },
+                answer: "A"
+              },
+              {
+                question: "Diketahui pola bilangan 1, 4, 7, 10, …. Bagaimana cara menentukan bilangan ke-5 setelah angka 10?",
+                options: { A: "Mengalikan bilangan ke-4 dengan selisih antarbilangan (10 × 3)", B: "Menambahkan bilangan ke-4 dengan selisih tetap antarbilangan (10 + 3)", C: "Mengurangkan bilangan ke-4 dengan selisih tetap antarbilangan (10 − 3)", D: "Menjumlahkan bilangan pertama dengan bilangan ke-4 (1 + 10)" },
+                answer: "B"
+              },
+              {
+                question: "Diketahui pola bilangan mengecil 23, 18, 13, 8, …. Cara mencari nilai bilangan berikutnya setelah angka 8 adalah ...",
+                options: { A: "8 + 5", B: "8 − 5", C: "8 : 5", D: "13 − 8" },
+                answer: "B"
+              },
+              {
+                question: "Cara menentukan luas permukaan sebuah meja menggunakan satuan tidak baku (seperti kertas origami) adalah ...",
+                options: { A: "Mengukur keliling pinggiran meja menggunakan satu lembar kertas origami", B: "Menumpuk kertas origami di tengah meja hingga mencapai tinggi tertentu", C: "Menghitung banyaknya kertas origami yang dapat menutupi seluruh permukaan meja secara rapat tanpa celah", D: "Membagi panjang meja dengan lebar satu lembar kertas origami" },
+                answer: "C"
+              },
+              {
+                question: "Rumus atau cara menentukan luas sebuah persegi satuan baku yang memiliki ukuran panjang sisi 1 cm adalah ...",
+                options: { A: "1 cm + 1 cm = 2 cm²", B: "1 cm × 1 cm = 1 cm²", C: "4 × 1 cm = 4 cm²", D: "1 cm × 1 cm × 1 cm = 1 cm²" },
+                answer: "B"
+              },
+              {
+                question: "Hubungan konversi satuan baku yang benar untuk mencari nilai luas dalam cm² dan volume dalam liter adalah ...",
+                options: { A: "1 m² = 100 cm² dan 1 m³ = 100 liter", B: "1 m² = 1.000 cm² dan 1 m³ = 10.000 liter", C: "1 m² = 10.000 cm² dan 1 m³ = 1.000 liter", D: "1 m² = 10.000 cm² dan 1 cm³ = 1.000 ml" },
+                answer: "C"
+              }
+            ]
+          },
+          hard: {
+            questions: [
+              {
+                question: "Mengapa bilangan 1.025 dibaca \"Seribu Dua Puluh Lima\" dan tidak menyebutkan ratusan maupun \"Satu Ribu\"?",
+                options: { A: "Karena angka 1 di tempat ribuan selalu dibaca \"seribu\", angka 0 di tempat ratusan tidak dituliskan, lalu dilanjutkan puluhan dan satuan.", B: "Karena angka 0 di tempat ratusan bernilai 100 sehingga digabung dengan puluhan menjadi \"dua ratus lima\".", C: "Karena bilangan yang diawali angka 1 selalu menghilangkan nilai tempat ratusan dan puluhan.", D: "Karena angka 1 di depan menandakan bilangan ribuan genap sehingga cukup disebut \"seribu\"." },
+                answer: "A"
+              },
+              {
+                question: "Bagaimana cara membandingkan dua bilangan empat angka yang memiliki angka sama pada nilai tempat ribuan dan ratusan, misalnya 4.352 dan 4.365?",
+                options: { A: "Langsung menjumlahkan seluruh angka penyusunnya lalu membandingkan hasilnya.", B: "Membandingkan angka pada nilai tempat puluhan terlebih dahulu (5 kurang dari 6), sehingga 4.352 < 4.365.", C: "Membandingkan angka pada nilai tempat satuan terlebih dahulu (2 kurang dari 5), sehingga 4.352 < 4.365.", D: "Mengurangkan bilangan yang lebih besar dengan yang lebih kecil untuk melihat selisihnya." },
+                answer: "B"
+              },
+              {
+                question: "Pada pengurangan cara susun panjang untuk 241 − 129, mengapa angka satuan 1 harus mengambil dari puluhan? Jelaskan langkahnya!",
+                options: { A: "Karena 1 < 9, maka 40 diuraikan menjadi 30 + 10, sehingga satuan menjadi (10 + 1) − 9 = 2, lalu puluhan dan ratusan dikurangkan sesuai nilai tempatnya.", B: "Karena 1 < 9, maka 200 langsung diuraikan menjadi 100 + 100 agar satuan menjadi 101 − 9.", C: "Karena 9 lebih besar dari 1, maka 9 dikurangi 1 terlebih dahulu lalu hasilnya diletakkan di depan.", D: "Karena pada pengurangan bersusun, nilai satuan selalu ditambah 10 tanpa mengubah nilai puluhan." },
+                answer: "A"
+              },
+              {
+                question: "Mengapa angka 5 bukan merupakan faktor atau pembagi dari bilangan 12?",
+                options: { A: "Karena 5 lebih kecil daripada 12 dan merupakan bilangan ganjil.", B: "Karena hasil kali 5 dengan bilangan asli tidak pernah menghasilkan 12, dan sisa pembagian 12 dibagi 5 tidak sama dengan 0.", C: "Karena 12 hanya dapat dibagi oleh bilangan yang berakhiran genap saja.", D: "Karena 5 hanya bisa menjadi faktor dari bilangan kelipatan 10." },
+                answer: "B"
+              },
+              {
+                question: "Mengapa pecahan 1/2 lebih besar daripada 1/4 jika dilihat dari daerah yang diarsir pada bangun yang sama?",
+                options: { A: "Karena penyebut 2 lebih kecil dari 4, sehingga satu bagian utuh dibagi 2 menghasilkan potongan yang lebih besar daripada dibagi 4.", B: "Karena pembilang pada 1/2 lebih besar daripada pembilang pada 1/4.", C: "Karena 2 ditambah 1 lebih besar daripada 4 ditambah 1.", D: "Karena daerah arsir 1/2 selalu menutupi seluruh bagian bangun datar." },
+                answer: "A"
+              },
+              {
+                question: "Bagaimana cara memperoleh pecahan yang senilai dengan 1/3 menggunakan operasi perkalian?",
+                options: { A: "Mengalikan pembilang saja dengan 2 sedangkan penyebutnya tetap 3.", B: "Mengalikan pembilang dan penyebut dengan bilangan yang sama (misalnya dikali 2 menjadi 2/6 atau dikali 3 menjadi 3/9).", C: "Mengalikan pembilang dengan 2 dan penyebut dengan 3 agar nilainya seimbang.", D: "Menambahkan angka yang sama pada pembilang dan penyebutnya." },
+                answer: "B"
+              },
+              {
+                question: "Bagaimana cara menentukan nilai penyebut suatu pecahan biasa ketika mengubah pecahan desimal seperti 0,1 dan 0,25?",
+                options: { A: "Banyaknya angka di belakang koma menunjukkan banyaknya nol pada penyebut (1 angka di belakang koma berpenyebut 10, dan 2 angka di belakang koma berpenyebut 100).", B: "Angka di depan koma selalu menjadi penyebut dan angka di belakang koma menjadi pembilang.", C: "Semua pecahan desimal selalu berpenyebut 100 tanpa melihat banyaknya angka di belakang koma.", D: "Penyebut ditentukan dengan menjumlahkan semua angka yang ada pada bilangan desimal." },
+                answer: "A"
+              },
+              {
+                question: "Jelaskan dua cara mengubah pecahan desimal perseratusan (seperti 0,36) menjadi bentuk persen (%)!",
+                options: { A: "Cara pertama: menjumlahkan 0,36 dengan 100. Cara kedua: membagi 36 dengan 10 lalu memberi tanda %.", B: "Cara pertama: mengubahnya menjadi pecahan biasa 36/100 lalu menjadi 36%. Cara kedua: mengalikan langsung dengan 100% atau menggeser koma dua kali ke kanan menjadi 36%.", C: "Cara pertama: menggeser koma satu kali ke kiri. Cara kedua: mengurangi 100% dengan 0,36.", D: "Cara pertama: mengubah menjadi pecahan persepuluhan. Cara kedua: mengalikan pembilang dengan 10%." },
+                answer: "B"
+              },
+              {
+                question: "Bagaimana cara menentukan suku berikutnya pada pola bilangan membesar 1, 4, 7, 10, …?",
+                options: { A: "Mengamati selisih tetap antarbilangan yang selalu bertambah +3, lalu menambahkan 3 pada bilangan sebelumnya (10 + 3 = 13).", B: "Mengalikan bilangan terakhir dengan 2 lalu menguranginya dengan 1.", C: "Menjumlahkan bilangan pertama dengan bilangan terakhir pada setiap langkah.", D: "Mengurangi bilangan sebelumnya dengan 3 karena polanya membesar." },
+                answer: "A"
+              },
+              {
+                question: "Apa perbedaan utama antara pola bilangan membesar dan pola bilangan mengecil berdasarkan aturan penyusunannya?",
+                options: { A: "Pola membesar memiliki bilangan setelahnya yang semakin besar (aturan penjumlahan/selisih positif), sedangkan pola mengecil memiliki bilangan setelahnya yang semakin kecil (aturan pengurangan/selisih negatif).", B: "Pola membesar selalu dimulai dari bilangan genap, sedangkan pola mengecil selalu dimulai dari bilangan ganjil.", C: "Pola membesar menggunakan perkalian, sedangkan pola mengecil selalu menggunakan pembagian.", D: "Pola membesar tidak memiliki selisih tetap, sedangkan pola mengecil selalu berkurang 1." },
+                answer: "A"
+              },
+              {
+                question: "Mengapa luas permukaan meja yang sama dapat menghasilkan angka yang berbeda ketika diukur menggunakan uang kertas dan kertas origami?",
+                options: { A: "Karena cara menghitungnya berbeda, yaitu diukur dengan keliling bukan luas.", B: "Karena satuan luas tidak baku yang digunakan berbeda ukurannya (1 uang kertas berbeda ukuran dengan 1 kertas origami), sehingga banyaknya satuan yang menutupi permukaan tanpa celah juga berbeda.", C: "Karena kertas origami lebih tebal daripada uang kertas sehingga menutup lebih sedikit ruang.", D: "Karena permukaan meja berubah ukuran saat ditutupi benda yang berbeda." },
+                answer: "B"
+              },
+              {
+                question: "Mengapa kita memerlukan satuan luas baku seperti cm² dan m², serta bagaimana hubungan konversi keduanya?",
+                options: { A: "Agar hasil pengukuran seragam dan tidak berbeda antarorang, dengan hubungan 1 m² = 10.000 cm² (karena 1 m = 100 cm sehingga 100 cm × 100 cm = 10.000 cm²).", B: "Agar pengukuran benda kecil menggunakan m² dan lapangan luas menggunakan cm², dengan hubungan 1 m² = 100 cm².", C: "Karena cm² digunakan untuk volume cairan dan m² digunakan untuk berat benda.", D: "Karena ukuran persegi satuan pada bangun datar tidak perlu disamakan." },
+                answer: "A"
+              },
+              {
+                question: "Mengapa satuan liter dan mililiter kurang tepat digunakan untuk mengukur benda padat seperti dadu, dan satuan apa yang sesuai beserta hubungannya?",
+                options: { A: "Karena liter dan mililiter digunakan untuk mengukur panjang sisi; yang sesuai adalah cm² dan m².", B: "Karena liter dan mililiter biasa digunakan untuk benda cair; untuk benda atau wadah padat/ruang digunakan sentimeter kubik (cm³) atau meter kubik (m³), dengan hubungan 1 cm³ = 1 ml dan 1 m³ = 1.000 liter.", C: "Karena dadu tidak memiliki ruang di dalamnya sehingga tidak memiliki volume.", D: "Karena 1 liter sama dengan 100 ml sehingga tidak cocok untuk bangun kubus." },
+                answer: "B"
+              },
+              {
+                question: "Apa syarat suatu bangun datar disebut segi banyak, dan jelaskan ciri utama yang membedakan segi banyak beraturan dengan segi banyak tak beraturan?",
+                options: { A: "Segi banyak adalah kurva tertutup yang dibatasi paling sedikit 3 ruas garis lurus; segi banyak beraturan memiliki semua sisi sama panjang dan semua sudut sama besar, sedangkan yang tak beraturan sisi atau sudutnya tidak sama.", B: "Segi banyak adalah bangun yang memiliki sisi lengkung dan terbuka; segi banyak beraturan selalu berbentuk segitiga.", C: "Segi banyak harus memiliki minimal 5 sisi lurus; segi banyak beraturan tidak memiliki simetri lipat.", D: "Segi banyak adalah bangun ruang dua dimensi; segi banyak tak beraturan selalu memiliki 4 sudut siku-siku." },
+                answer: "A"
+              },
+              {
+                question: "Mengapa persegi panjang dapat disebut sebagai jajargenjang, tetapi jajargenjang tidak selalu merupakan persegi panjang?",
+                options: { A: "Karena jajargenjang memiliki 2 pasang sisi sejajar dan berhadapan yang juga dimiliki persegi panjang, namun persegi panjang memiliki syarat tambahan yaitu keempat sudutnya siku-siku yang tidak selalu dimiliki jajargenjang.", B: "Karena persegi panjang memiliki 4 sisi sama panjang sedangkan jajargenjang hanya memiliki 3 sisi.", C: "Karena jajargenjang hanya memiliki 1 pasang sisi sejajar sedangkan persegi panjang memiliki 3 pasang sisi sejajar.", D: "Karena diagonal jajargenjang selalu sama panjang sedangkan diagonal persegi panjang tidak sama panjang." },
+                answer: "A"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+
+ {class:"Kelas 3",subject:"Contoh • Pengetahuan Umum",levels:[
+  {title:"Level 1 - BAB 1",description:"Contoh materi dasar",modes:{
+   easy:{questions:[
+    {question:"Apa ibu kota Indonesia?",options:{A:"Bandung",B:"Jakarta",C:"Surabaya",D:"Medan"},answer:"B"},
+    {question:"Hasil dari 5 + 7 adalah ...",options:{A:"10",B:"11",C:"12",D:"13"},answer:"C"},
+    {question:"Dalam satu minggu terdapat ... hari.",options:{A:"5",B:"6",C:"7",D:"8"},answer:"C"}
+   ]},
+   normal:{questions:[]},
+   hard:{questions:[]}
+  }},
+  {title:"Level 2 - BAB 2",description:"Contoh materi lanjutan",modes:{
+   easy:{questions:[
+    {question:"Planet tempat manusia tinggal adalah ...",options:{A:"Mars",B:"Bumi",C:"Venus",D:"Jupiter"},answer:"B"},
+    {question:"Hewan yang dikenal sebagai raja hutan adalah ...",options:{A:"Kelinci",B:"Kucing",C:"Gajah",D:"Singa"},answer:"D"}
+   ]},
+   normal:{questions:[]},
+   hard:{questions:[]}
+  }}
+ ]}
+];
+
+const MODE_CONFIG={
+ easy:{label:"Easy",points:100,target:15},
+ normal:{label:"Normal",points:150,target:20},
+ hard:{label:"Hard",points:250,target:30},
+ bonus:{label:"Bonus",points:500,target:30}
+};
+// ============================================================
+// KONFIGURASI SUPABASE
+// Isi SUPABASE_URL dan SUPABASE_ANON_KEY dari Project Settings
+// > API di dashboard Supabase. Jangan pernah memasukkan service_role key.
+// ============================================================
+const SUPABASE_URL = "GANTI_DENGAN_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "GANTI_DENGAN_SUPABASE_ANON_KEY";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const STORAGE_KEY="kuis_jajan_sd_data_v2";
+let data=loadLocalData(),activeProfileId=null,currentQuiz=null,currentQuestions=[],quizSubmitted=false,selectedSubjectIndex=null,selectedClass=null;
+let currentUser=null,saveQueue=Promise.resolve(),loadingAccount=false,pendingMigrationData=null;
+
+function loadLocalData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&Array.isArray(saved.profiles))return saved;
+  const old=JSON.parse(localStorage.getItem("kuis_jajan_sd_data_v1"));
+  if(old&&Array.isArray(old.profiles))return old;
+ }catch(e){}
+ return{profiles:[]};
+}
+function saveData(){
+ localStorage.setItem(STORAGE_KEY+"_"+(currentUser?.id||"local"),JSON.stringify(data));
+ if(!currentUser || loadingAccount) return;
+ const snapshot=JSON.parse(JSON.stringify(data));
+ document.getElementById("syncStatus").textContent="Menyimpan ke cloud…";
+ saveQueue=saveQueue.then(async()=>{
+  const {error}=await supabaseClient.from("player_data").upsert(
+   {user_id:currentUser.id,payload:snapshot,updated_at:new Date().toISOString()},
+   {onConflict:"user_id"}
+  );
+  if(error) throw error;
+  document.getElementById("syncStatus").textContent="✓ Tersimpan online";
+ }).catch(error=>{
+  console.error(error);
+  document.getElementById("syncStatus").textContent="Gagal menyimpan online. Periksa koneksi.";
+ });
+}
+function usernameEmail(username){
+ return username.trim().toLowerCase()+"@kuisjajan.invalid";
+}
+async function loadCloudData(){
+ loadingAccount=true;
+ document.getElementById("authPanel").classList.add("hidden");
+ document.getElementById("appShell").classList.remove("hidden");
+ document.getElementById("authStatus").textContent="Memuat data akun…";
+ document.getElementById("syncStatus").textContent="Mengambil data cloud…";
+ const {data:row,error}=await supabaseClient.from("player_data").select("payload").eq("user_id",currentUser.id).maybeSingle();
+ if(error){
+  loadingAccount=false;
+  alert("Gagal mengambil data online: "+error.message);
+  return;
+ }
+ if(row && row.payload && Array.isArray(row.payload.profiles)){
+  data=row.payload;
+ }else{
+  // Hanya migrasikan data lokal saat pendaftaran akun baru; login akun lain
+  // tidak boleh mengambil cache milik pengguna sebelumnya.
+  const accountCache=localStorage.getItem(STORAGE_KEY+"_"+currentUser.id);
+  data=accountCache ? JSON.parse(accountCache) : (pendingMigrationData || {profiles:[]});
+ }
+ pendingMigrationData=null;
+ activeProfileId=null;
+ loadingAccount=false;
+ render();
+ if(!row) saveData();
+ document.getElementById("authStatus").textContent="";
+}
+async function registerAccount(){
+ const username=document.getElementById("authUsername").value.trim();
+ const password=document.getElementById("authPassword").value;
+ if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)){alert("Username harus 3–30 karakter, hanya huruf, angka, dan garis bawah.");return;}
+ if(password.length<6){alert("Password minimal 6 karakter.");return;}
+ setAuthStatus("Membuat akun…");
+ pendingMigrationData=loadLocalData();
+ const {data:result,error}=await supabaseClient.auth.signUp({email:usernameEmail(username),password});
+ if(error){setAuthStatus("Gagal membuat akun: "+error.message);return;}
+ if(!result.session){
+  setAuthStatus("Akun dibuat. Jika konfirmasi email aktif, matikan Email Confirmations di Supabase agar login username tanpa email dapat digunakan.");
+  return;
+ }
+ currentUser=result.user;
+ await loadCloudData();
+}
+async function loginAccount(){
+ const username=document.getElementById("authUsername").value.trim();
+ const password=document.getElementById("authPassword").value;
+ if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)||!password){alert("Masukkan username dan password.");return;}
+ setAuthStatus("Memeriksa akun…");
+ const {data:result,error}=await supabaseClient.auth.signInWithPassword({email:usernameEmail(username),password});
+ if(error){setAuthStatus("Login gagal. Periksa username dan password.");return;}
+ currentUser=result.user;
+ await loadCloudData();
+}
+function setAuthStatus(message){document.getElementById("authStatus").textContent=message;}
+async function logoutAccount(){
+ await supabaseClient.auth.signOut();
+ currentUser=null;activeProfileId=null;closeQuiz();
+ document.getElementById("appShell").classList.add("hidden");
+ document.getElementById("authPanel").classList.remove("hidden");
+ setAuthStatus("Kamu sudah keluar. Masuk kembali untuk membuka data akun.");
+}
+function activeProfile(){return data.profiles.find(p=>p.id===activeProfileId)||null;}
+function makeId(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function subjectKey(i){
+  const s=quizPackages[i];
+  return String(s.class||"Belum ditentukan")+"_"+String(s.subject);
+}
+function getSubjectProgress(p,si){
+ p.progress=p.progress||{};
+ const key=subjectKey(si);
+ if(!p.progress[key]){
+  const legacyKey=String(quizPackages[si].subject);
+  // Salin progres lama agar data versi sebelumnya tetap terbaca setelah penambahan kelas.
+  p.progress[key]=p.progress[legacyKey]?JSON.parse(JSON.stringify(p.progress[legacyKey])):{levels:{}};
+ }
+ p.progress[key].levels=p.progress[key].levels||{};
+ return p.progress[key];
+}
+function getModeProgress(p,si,li,mode){
+ const sp=getSubjectProgress(p,si);
+ sp.levels[li]=sp.levels[li]||{};
+ sp.levels[li][mode]=sp.levels[li][mode]||{completed:false,bestScore:0,claimed:false};
+ return sp.levels[li][mode];
+}
+function isModeUnlocked(p,si,li,mode){
+ if(!p)return false;
+ if(mode==="easy")return li===0||getModeProgress(p,si,li-1,"easy").bestScore===100;
+ if(mode==="normal"||mode==="hard")return getModeProgress(p,si,li,"easy").bestScore===100;
+ if(mode==="bonus")return getModeProgress(p,si,li,"normal").completed&&getModeProgress(p,si,li,"hard").completed;
+ return false;
+}
+function getModeQuestions(level,mode){
+ if(mode==="bonus"){
+  const pool=["easy","normal","hard"].flatMap(m=>level.modes?.[m]?.questions||[]);
+  return shuffleArray(pool).slice(0,MODE_CONFIG.bonus.target);
+ }
+ return level.modes?.[mode]?.questions||[];
+}
+function render(){
+ const box=document.getElementById("profiles");box.innerHTML="";
+ data.profiles.forEach(p=>{
+  const card=document.createElement("div");card.className="profile"+(p.id===activeProfileId?" active":"");
+  const h=document.createElement("h3");h.textContent=p.name;
+  const bal=document.createElement("div");bal.className="balance";bal.textContent=(Number(p.balance)||0)+" poin";
+  const actions=document.createElement("div");actions.className="row";
+  const choose=document.createElement("button");choose.textContent=p.id===activeProfileId?"Profil aktif":"Pilih profil";choose.onclick=()=>{activeProfileId=p.id;render();};
+  const rename=document.createElement("button");rename.className="small";rename.textContent="Ubah nama";rename.onclick=()=>renameProfile(p.id);
+  const del=document.createElement("button");del.className="small danger";del.textContent="Hapus";del.onclick=()=>deleteProfile(p.id);
+  actions.append(choose,rename,del);card.append(h,bal,actions);box.append(card);
+ });
+ const p=activeProfile();
+ document.getElementById("activeLabel").textContent=p?"Pemain: "+p.name:"Belum memilih profil";
+ document.getElementById("balance").textContent=(p?Number(p.balance)||0:0)+" poin";
+ const body=document.getElementById("historyBody");body.innerHTML="";
+ if(!p)body.innerHTML='<tr><td colspan="5">Pilih atau buat profil terlebih dahulu.</td></tr>';
+ else if(!(p.history||[]).length)body.innerHTML='<tr><td colspan="5">Belum ada hasil kuis.</td></tr>';
+ else p.history.forEach(x=>{
+  const tr=document.createElement("tr");
+  [new Date(x.date).toLocaleString("id-ID"),x.note||"Hasil kuis",x.score??"-",(x.points??x.change??0)+" poin",(x.balance??0)+" poin"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});
+  body.append(tr);
+ });
+ if(selectedSubjectIndex!==null) renderLevels(selectedSubjectIndex);
+ else if(selectedClass!==null) renderSubjects(selectedClass);
+ else renderClasses();
+}
+function renderClasses(){
+ selectedClass=null;
+ selectedSubjectIndex=null;
+ const box=document.getElementById("classes");box.innerHTML="";
+ box.classList.remove("hidden");
+ document.getElementById("subjects").classList.add("hidden");
+ document.getElementById("levels").classList.add("hidden");
+ document.getElementById("selectionTitle").textContent="📚 Pilih Kelas";
+ document.getElementById("selectionHelp").textContent="Pilih kelas terlebih dahulu, lalu pilih mata pelajaran.";
+ document.getElementById("backClassesBtn").classList.add("hidden");
+ document.getElementById("backSubjectsBtn").classList.add("hidden");
+ const classes=[...new Set(quizPackages.map(s=>String(s.class||"Belum ditentukan")))];
+ classes.forEach(k=>{
+  const c=document.createElement("div");c.className="package";
+  const h=document.createElement("h3");h.textContent="🎓 "+k;
+  const count=quizPackages.filter(s=>String(s.class||"Belum ditentukan")===k).length;
+  const p=document.createElement("p");p.className="muted";p.textContent=count+" mata pelajaran tersedia";
+  const b=document.createElement("button");b.className="primary";b.textContent="Pilih kelas";b.disabled=!activeProfile();b.onclick=()=>renderSubjects(k);
+  c.append(h,p,b);box.append(c);
+ });
+}
+function renderSubjects(k){
+ if(k!==undefined) selectedClass=k;
+ const box=document.getElementById("subjects");box.innerHTML="";
+ document.getElementById("classes").classList.add("hidden");
+ document.getElementById("levels").classList.add("hidden");
+ box.classList.remove("hidden");
+ document.getElementById("selectionTitle").textContent="📖 Pilih Mata Pelajaran";
+ document.getElementById("selectionHelp").textContent="Kelas: "+selectedClass+". Pilih mata pelajaran yang ingin dimainkan.";
+ document.getElementById("backClassesBtn").classList.remove("hidden");
+ document.getElementById("backSubjectsBtn").classList.add("hidden");
+ quizPackages.forEach((s,i)=>{
+  if(String(s.class||"Belum ditentukan")!==selectedClass) return;
+  const c=document.createElement("div");c.className="package";
+  const h=document.createElement("h3");h.textContent=s.subject;
+  const p=document.createElement("p");p.className="muted";p.textContent=s.levels.length+" level tersedia";
+  const b=document.createElement("button");b.className="primary";b.textContent="Lihat level";b.disabled=!activeProfile();b.onclick=()=>renderLevels(i);
+  c.append(h,p,b);box.append(c);
+ });
+}
+function renderLevels(i){
+ selectedSubjectIndex=i;
+ const selectedSubject=quizPackages[i],p=activeProfile();
+ document.getElementById("classes").classList.add("hidden");
+ document.getElementById("subjects").classList.add("hidden");
+ const box=document.getElementById("levels");box.innerHTML="";box.classList.remove("hidden");
+ document.getElementById("selectionTitle").textContent="📚 Pilih Level / BAB";
+ document.getElementById("backClassesBtn").classList.add("hidden");
+ document.getElementById("backSubjectsBtn").classList.remove("hidden");
+ document.getElementById("selectionHelp").textContent="Kelas: "+selectedClass+" • Mata pelajaran: "+selectedSubject.subject+". Selesaikan Easy dengan nilai 100 untuk membuka level berikutnya.";
+ selectedSubject.levels.forEach((level,j)=>{
+  const c=document.createElement("div");c.className="package level-card";
+  const h=document.createElement("h3");h.textContent=level.title;
+  const desc=document.createElement("p");desc.className="muted";desc.textContent=level.description||"Latihan mandiri";
+  const grid=document.createElement("div");grid.className="mode-grid";
+  ["easy","normal","hard","bonus"].forEach(mode=>{
+   const cfg=MODE_CONFIG[mode],qs=getModeQuestions(level,mode),pr=getModeProgress(p, i,j,mode);
+   const unlocked=isModeUnlocked(p,i,j,mode);
+   const b=document.createElement("button");
+   b.className="mode-btn"+(pr.completed?" done":"")+(mode==="bonus"?" bonus":"");
+   b.disabled=!unlocked||!qs.length;
+   const name=document.createElement("span");name.className="mode-name";name.textContent=(pr.completed?"✓ ":"")+(cfg.label);
+   const info=document.createElement("span");info.className="mode-info";
+   info.textContent=qs.length+" soal • "+cfg.points+" poin"+(pr.completed?" • Selesai":"")+
+    (!unlocked?" • Terkunci":(!qs.length?" • Soal belum diisi":""));
+   b.append(name,info);
+   b.title=!unlocked?"Selesaikan syarat mode sebelumnya terlebih dahulu":(!qs.length?"Soal untuk mode ini belum tersedia":"Mulai "+cfg.label);
+   b.onclick=()=>openQuiz(i,j,mode);
+   grid.append(b);
+  });
+  c.append(h,desc,grid);box.append(c);
+ });
+ const legend=document.createElement("div");legend.className="status-legend";
+ legend.innerHTML='<span><i class="status-dot" style="background:#f4e7d5"></i>Belum selesai</span><span><i class="status-dot" style="background:#dcefe0"></i>Sudah selesai</span><span><i class="status-dot" style="background:#e7e7e7"></i>Terkunci</span><span><i class="status-dot" style="background:#f4e6ff"></i>Bonus</span>';
+ box.append(legend);
+}
+function addProfile(){
+ const input=document.getElementById("newProfileName"),name=input.value.trim();
+ if(!name){alert("Masukkan nama pemain.");return;}
+ const p={id:makeId(),name,balance:0,history:[],progress:{}};
+ data.profiles.push(p);activeProfileId=p.id;input.value="";saveData();render();
+}
+function renameProfile(id){const p=data.profiles.find(x=>x.id===id);if(!p)return;const n=prompt("Nama profil:",p.name);if(n&&n.trim()){p.name=n.trim().slice(0,30);saveData();render();}}
+function deleteProfile(id){
+ const p=data.profiles.find(x=>x.id===id);if(!p)return;
+ if(!confirm("Hapus profil "+p.name+" beserta seluruh poin dan riwayatnya?"))return;
+ data.profiles=data.profiles.filter(x=>x.id!==id);
+ if(activeProfileId===id){activeProfileId=data.profiles[0]?.id||null;closeQuiz();}
+ saveData();render();
+}
+function shuffleArray(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function openQuiz(si,li,mode){
+ const p=activeProfile(),subject=quizPackages[si],level=subject.levels[li];
+ if(!p){alert("Pilih profil terlebih dahulu.");return;}
+ if(!isModeUnlocked(p,si,li,mode)){alert("Mode ini masih terkunci.");return;}
+ const questions=getModeQuestions(level,mode);
+ if(!questions.length){alert("Soal untuk mode ini belum tersedia.");return;}
+ if(mode==="bonus"&&questions.length<MODE_CONFIG.bonus.target){
+  alert("Bonus membutuhkan minimal 30 soal gabungan. Saat ini baru tersedia "+questions.length+" soal.");return;
+ }
+ currentQuiz={subjectIndex:si,levelIndex:li,mode,subject:subject.subject,title:level.title,points:MODE_CONFIG[mode].points};
+ quizSubmitted=false;
+ currentQuestions=shuffleArray(questions).map(q=>({...q,choices:shuffleArray(Object.entries(q.options||{})).map(([key,label],i)=>[String.fromCharCode(65+i),label,key])}));
+ document.getElementById("gameTitle").textContent=subject.subject+" • "+level.title+" • "+MODE_CONFIG[mode].label;
+ document.getElementById("quizResult").className="hidden";document.getElementById("quizResult").textContent="";
+ document.getElementById("submitQuizBtn").disabled=false;document.getElementById("gamePanel").classList.remove("hidden");
+ renderCurrentQuiz();document.getElementById("gamePanel").scrollIntoView({behavior:"smooth"});
+}
+function renderCurrentQuiz(){
+ const root=document.getElementById("quizContent");root.innerHTML="";
+ currentQuestions.forEach((q,i)=>{
+  const card=document.createElement("section");card.className="question";
+  const title=document.createElement("b");title.textContent=(i+1)+". "+q.question;card.append(title);
+  const opts=document.createElement("div");opts.className="options";
+  q.choices.forEach(([letter,label,key])=>{
+   const lab=document.createElement("label"),r=document.createElement("input");
+   r.type="radio";r.name="quizq"+i;r.value=key;lab.append(r,document.createTextNode(" "+letter+". "+label));opts.append(lab);
+  });
+  card.append(opts);root.append(card);
+ });
+}
+function submitCurrentQuiz(){
+ if(quizSubmitted||!currentQuiz)return;
+ const p=activeProfile();if(!p)return;
+ let correct=0,answered=0;
+ currentQuestions.forEach((q,i)=>{const s=document.querySelector('input[name="quizq'+i+'"]:checked');if(s){answered++;if(s.value===q.answer)correct++;}});
+ const total=currentQuestions.length,score=total?Math.round(correct/total*100):0;
+ const cfg=MODE_CONFIG[currentQuiz.mode],progress=getModeProgress(p,currentQuiz.subjectIndex,currentQuiz.levelIndex,currentQuiz.mode);
+ // Simpan nilai terbaik agar nilai Easy 100 yang pernah diraih tidak hilang karena percobaan ulang.
+ progress.completed=true;progress.bestScore=Math.max(Number(progress.bestScore)||0,score);
+ let points=0;
+ if(!progress.claimed){points=cfg.points;progress.claimed=true;p.balance=(Number(p.balance)||0)+points;}
+ p.history=p.history||[];
+ p.history.unshift({date:new Date().toISOString(),note:currentQuiz.subject+" • "+currentQuiz.title+" • "+cfg.label+" • "+correct+"/"+total+" benar",score,points,balance:p.balance});
+ saveData();render();
+ const result=document.getElementById("quizResult");result.className="quiz-result";
+ let extra="";
+ if(currentQuiz.mode==="easy"&&score===100)extra=" Easy sempurna! Mode Normal, Hard, dan Easy level berikutnya terbuka.";
+ else if(currentQuiz.mode==="easy")extra=" Easy harus mendapat 100/100 untuk membuka mode berikutnya.";
+ else if(currentQuiz.mode==="normal"||currentQuiz.mode==="hard"){
+  const n=getModeProgress(p,currentQuiz.subjectIndex,currentQuiz.levelIndex,"normal").completed;
+  const h=getModeProgress(p,currentQuiz.subjectIndex,currentQuiz.levelIndex,"hard").completed;
+  if(n&&h)extra=" Normal dan Hard selesai! Bonus level terbuka.";
+ }
+ result.textContent="Selesai! Nilai: "+score+"/100 • Benar: "+correct+"/"+total+" • Terjawab: "+answered+"/"+total+" • Hadiah: "+points+" poin"+(points===0?" (sudah pernah diklaim)":"")+
+ " • Total poin: "+p.balance+"."+extra;
+ quizSubmitted=true;document.getElementById("submitQuizBtn").disabled=true;
+}
+function closeQuiz(){
+ currentQuiz=null;currentQuestions=[];
+ document.getElementById("quizContent").innerHTML="";
+ document.getElementById("gamePanel").classList.add("hidden");
+ if(selectedSubjectIndex!==null&&activeProfile())renderLevels(selectedSubjectIndex);
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="cadangan-kuis-jajan-sd.json";a.click();URL.revokeObjectURL(url);
+}
+function importBackup(file){
+ const r=new FileReader();r.onload=()=>{
+  try{
+   const obj=JSON.parse(r.result),incoming=obj.data||obj;
+   if(!incoming||!Array.isArray(incoming.profiles))throw 0;
+   if(!confirm("Impor akan mengganti data profil dan poin yang ada. Lanjutkan?"))return;
+   data={profiles:incoming.profiles};activeProfileId=data.profiles[0]?.id||null;saveData();render();alert("Cadangan berhasil diimpor.");
+  }catch(e){alert("File cadangan tidak valid.");}
+ };
+ r.readAsText(file);
+}
+document.getElementById("loginBtn").onclick=loginAccount;
+document.getElementById("registerBtn").onclick=registerAccount;
+document.getElementById("logoutBtn").onclick=logoutAccount;
+document.getElementById("addProfileBtn").onclick=addProfile;
+document.getElementById("closeGameBtn").onclick=closeQuiz;
+document.getElementById("submitQuizBtn").onclick=submitCurrentQuiz;
+document.getElementById("backSubjectsBtn").onclick=()=>renderSubjects();
+document.getElementById("backClassesBtn").onclick=renderClasses;
+document.getElementById("exportBtn").onclick=exportBackup;
+document.getElementById("importFile").onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value="";};
+document.getElementById("clearHistoryBtn").onclick=()=>{
+ const p=activeProfile();if(!p)return;
+ if(confirm("Hapus riwayat kuis "+p.name+"? Poin dan progres level tidak berubah.")){p.history=[];saveData();render();}
+};
+// Pulihkan sesi login jika browser masih menyimpan sesi Supabase.
+(async function initAuth(){
+ const {data:sessionData}=await supabaseClient.auth.getSession();
+ if(sessionData.session){
+  currentUser=sessionData.session.user;
+  await loadCloudData();
+ }else{
+  document.getElementById("authPanel").classList.remove("hidden");
+  document.getElementById("appShell").classList.add("hidden");
+ }
+})();
+</script></body></html>
