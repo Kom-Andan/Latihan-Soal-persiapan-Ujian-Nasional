@@ -64,7 +64,7 @@ button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button
 <li>Bonus dibuat otomatis dengan mengambil 30 soal secara acak dari gabungan Easy, Normal, dan Hard pada level yang sama. Jangan menulis soal bonus secara terpisah.</li>
 <li>Format soal: <code>{question:"Pertanyaan",options:{A:"Pilihan A",B:"Pilihan B",C:"Pilihan C",D:"Pilihan D"},answer:"A"}</code>.</li>
 </ol><div class="notice"><b>Aturan progres:</b> Poin maksimal Easy 100, Normal 150, Hard 250, dan Bonus 500 (dihitung sesuai persentase nilai). Nilai Easy harus 100/100 untuk membuka Normal, Hard, dan Easy level berikutnya. Bonus terbuka setelah Normal dan Hard selesai dengan nilai 100/100. Hadiah setiap mode hanya diklaim satu kali per profil; mengulang kuis tidak menggandakan poin.</div></section>
-<section class="panel"><div class="row" style="justify-content:space-between"><span class="muted" id="syncStatus">Data tersimpan online.</span><button class="small danger" id="logoutBtn">Keluar akun</button></div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><span class="muted" id="syncStatus">Data tersimpan online.</span><div class="row"><button class="small danger hidden" id="deleteAccountBtn">Hapus akun</button><button class="small danger" id="logoutBtn">Keluar akun</button></div></div></section>
 </div>
 <footer>Kuis Jajan SD • Profil, poin, dan progres disimpan online.</footer>
 </main></div>
@@ -488,10 +488,34 @@ async function loadAccountData(){
  pendingMigrationData=null;activeProfileId=null;loadingAccount=false;
  const {data:roleRow}=await supabaseClient.from("user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
  isAdmin=roleRow?.role==="admin";
+ document.getElementById("deleteAccountBtn").classList.toggle("hidden",isAdmin);
  await loadLearningMaterials();
  render();
  if(!row)saveData();
  document.getElementById("syncStatus").textContent="✓ Terhubung";
+}
+async function deleteStudentAccount(){
+ if(!currentUser||isAdmin){alert("Fitur ini hanya tersedia untuk akun siswa.");return;}
+ const username=document.getElementById("authUsername").value.trim();
+ const password=prompt("Masukkan password akun untuk mengonfirmasi penghapusan:");
+ if(password===null)return;
+ if(!password){alert("Password wajib diisi.");return;}
+ const ok=confirm("PERINGATAN: Akun siswa, profil, poin, progres, dan riwayat akan dihapus permanen. Tindakan ini tidak dapat dibatalkan. Lanjutkan?");
+ if(!ok)return;
+ setAuthStatus("Memverifikasi dan menghapus akun…");
+ const {error:authError}=await supabaseClient.auth.signInWithPassword({email:currentUser.email,password});
+ if(authError){alert("Password salah atau verifikasi gagal. Akun tidak dihapus.");return;}
+ const {data:result,error}=await supabaseClient.functions.invoke("delete-student-account");
+ if(error){alert("Gagal menghapus akun: "+error.message+". Pastikan Edge Function delete-student-account sudah di-deploy.");return;}
+ if(!result?.success){alert(result?.error||"Akun tidak dapat dihapus.");return;}
+ try{localStorage.removeItem(STORAGE_KEY+"_"+currentUser.id);}catch(e){}
+ await supabaseClient.auth.signOut();
+ currentUser=null;isAdmin=false;activeProfileId=null;data={profiles:[]};
+ document.getElementById("appShell").classList.add("hidden");
+ document.getElementById("authPanel").classList.remove("hidden");
+ document.getElementById("authUsername").value="";
+ document.getElementById("authPassword").value="";
+ setAuthStatus("Akun siswa berhasil dihapus.");
 }
 async function logoutAccount(){
  if(supabaseClient) await supabaseClient.auth.signOut();currentUser=null;isAdmin=false;activeProfileId=null;
@@ -791,6 +815,7 @@ function importBackup(file){
 document.getElementById("loginBtn").onclick=loginAccount;
 document.getElementById("registerBtn").onclick=registerAccount;
 document.getElementById("logoutBtn").onclick=logoutAccount;
+document.getElementById("deleteAccountBtn").onclick=deleteStudentAccount;
 document.getElementById("addProfileBtn").onclick=addProfile;
 document.getElementById("closeGameBtn").onclick=closeQuiz;
 document.getElementById("submitQuizBtn").onclick=submitCurrentQuiz;
