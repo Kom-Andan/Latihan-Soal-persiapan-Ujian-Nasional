@@ -47,7 +47,7 @@ button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button
   <button class="primary" id="loginBtn">Masuk</button>
   <button id="registerBtn">Buat akun</button>
  </div>
- <p class="muted" id="authStatus">Gunakan username dan password yang sama saat login dari perangkat lain.</p>
+ <p class="muted" id="authStatus">Gunakan username dan password yang sama saat login dari perangkat lain. Jika tombol belum berfungsi, administrator perlu mengisi konfigurasi Supabase pada file index.html.</p>
 </section>
 <div id="appShell" class="hidden">
 <section class="panel"><h2>👧 Pilih Profil Pemain 👦</h2><div id="profiles" class="profiles"></div><div class="row" style="margin-top:12px"><input id="newProfileName" maxlength="30" placeholder="Nama pemain baru"><button class="primary" id="addProfileBtn">＋ Tambah Profil</button></div><p class="muted">Setiap profil mempunyai poin, progres level, dan riwayat masing-masing. Data profil, poin, dan progres tersimpan online di akunmu.</p></section>
@@ -395,9 +395,28 @@ const MODE_CONFIG={
 // KONFIGURASI SUPABASE — isi URL dan anon/publishable key project.
 // Jangan pernah memasukkan service_role key ke file HTML publik.
 // ============================================================
-const SUPABASE_URL = "GANTI_DENGAN_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "GANTI_DENGAN_SUPABASE_ANON_KEY";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_URL = "https://uzclnhyavjgctjrhwtqv.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_iggH6O3QX53XODxyvReBdw_5kVvxeib";
+const supabaseConfigured =
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("GANTI_DENGAN") &&
+  SUPABASE_ANON_KEY.length > 20 &&
+  !SUPABASE_ANON_KEY.includes("GANTI_DENGAN");
+let supabaseClient = null;
+
+if (supabaseConfigured && window.supabase?.createClient) {
+  try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  } catch (error) {
+    console.error("Konfigurasi Supabase tidak valid:", error);
+  }
+}
+
+function requireSupabaseConfig() {
+  if (supabaseClient) return true;
+  setAuthStatus("Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu, lalu upload ulang index.html ke GitHub.");
+  return false;
+}
 const STORAGE_KEY="kuis_jajan_sd_data_v3";
 let data=loadLocalData(),activeProfileId=null,currentQuiz=null,currentQuestions=[],quizSubmitted=false,selectedSubjectIndex=null,selectedClass=null;
 let currentUser=null,isAdmin=false,saveQueue=Promise.resolve(),loadingAccount=false,pendingMigrationData=null;
@@ -433,6 +452,7 @@ function saveData(){
 function usernameEmail(username){return username.trim().toLowerCase()+"@kuisjajan.invalid";}
 function setAuthStatus(message){document.getElementById("authStatus").textContent=message;}
 async function registerAccount(){
+ if(!requireSupabaseConfig())return;
  const username=document.getElementById("authUsername").value.trim();
  const password=document.getElementById("authPassword").value;
  if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)){setAuthStatus("Username 3–30 karakter, hanya huruf, angka, dan garis bawah.");return;}
@@ -444,6 +464,7 @@ async function registerAccount(){
  currentUser=result.user;await loadAccountData();
 }
 async function loginAccount(){
+ if(!requireSupabaseConfig())return;
  const username=document.getElementById("authUsername").value.trim();
  const password=document.getElementById("authPassword").value;
  if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)||!password){setAuthStatus("Masukkan username dan password.");return;}
@@ -473,7 +494,7 @@ async function loadAccountData(){
  document.getElementById("syncStatus").textContent="✓ Terhubung";
 }
 async function logoutAccount(){
- await supabaseClient.auth.signOut();currentUser=null;isAdmin=false;activeProfileId=null;
+ if(supabaseClient) await supabaseClient.auth.signOut();currentUser=null;isAdmin=false;activeProfileId=null;
  closeQuiz();document.getElementById("appShell").classList.add("hidden");
  document.getElementById("authPanel").classList.remove("hidden");
  setAuthStatus("Kamu sudah keluar. Masuk kembali untuk membuka data akun.");
@@ -782,8 +803,19 @@ document.getElementById("clearHistoryBtn").onclick=()=>{
  if(confirm("Hapus riwayat kuis "+p.name+"? Poin dan progres level tidak berubah.")){p.history=[];saveData();render();}
 };
 (async function initAuth(){
- const {data:sessionData}=await supabaseClient.auth.getSession();
- if(sessionData.session){currentUser=sessionData.session.user;await loadAccountData();}
- else{document.getElementById("authPanel").classList.remove("hidden");document.getElementById("appShell").classList.add("hidden");}
+ document.getElementById("authPanel").classList.remove("hidden");
+ document.getElementById("appShell").classList.add("hidden");
+ if(!supabaseClient){
+  setAuthStatus("Konfigurasi Supabase belum diisi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian KONFIGURASI SUPABASE pada file index.html.");
+  return;
+ }
+ try {
+  const {data:sessionData,error}=await supabaseClient.auth.getSession();
+  if(error) throw error;
+  if(sessionData.session){currentUser=sessionData.session.user;await loadAccountData();}
+ } catch(error) {
+  console.error(error);
+  setAuthStatus("Tidak dapat terhubung ke Supabase: "+error.message);
+ }
 })();
 </script></body></html>
