@@ -19,5 +19,10 @@ window.QUIZ_CATALOG_CLASSES = [
     "id": "kelas-3",
     "title": "Kelas 3",
     "catalog": "data/kelas-3/katalog.js"
-  }
+  },
+{
+    "id": "kelas-5",
+    "title": "Kelas 5",
+    "catalog": "data/kelas-5/katalog.js"
+}
 ];
