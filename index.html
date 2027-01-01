@@ -89,22 +89,70 @@ function loadCatalogScript(src){
  });
 }
 async function loadCatalogTree(){
+ // Katalog utama wajib ada karena menjadi titik awal daftar kelas.
  await loadCatalogScript("data/katalog.js");
- const classes=window.QUIZ_CATALOG_CLASSES||[];
+ const classes=Array.isArray(window.QUIZ_CATALOG_CLASSES)?window.QUIZ_CATALOG_CLASSES:[];
  const flat=[];
+
  for(const cls of classes){
-  await loadCatalogScript(cls.catalog);
-  const subjects=window.QUIZ_CLASS_CATALOGS?.[cls.id]||[];
+  let subjects=[];
+  try{
+   await loadCatalogScript(cls.catalog);
+   subjects=window.QUIZ_CLASS_CATALOGS?.[cls.id]||[];
+   if(!Array.isArray(subjects)) subjects=[];
+  }catch(error){
+   // Katalog kelas yang belum dibuat tidak boleh mematikan seluruh aplikasi.
+   console.warn("Katalog kelas belum tersedia:",cls.id,error);
+  }
+
+  // Jika folder/katalog kelas belum dibuat, kelas tetap tampil dengan keterangan.
+  if(!subjects.length){
+   flat.push({
+    class:cls.title||cls.id,
+    subject:"Materi sedang disiapkan",
+    levels:[],
+    catalogMissing:true
+   });
+   continue;
+  }
+
   for(const subject of subjects){
-   await loadCatalogScript(subject.catalog);
    const key=cls.id+"/"+subject.id;
-   const catalog=window.QUIZ_SUBJECT_CATALOGS?.[key];
-   if(!catalog) throw new Error("Isi katalog tidak ditemukan: "+key);
-   flat.push({class:catalog.class||cls.title,subject:catalog.subject||subject.title,levels:catalog.levels||[]});
+   try{
+    await loadCatalogScript(subject.catalog);
+    const catalog=window.QUIZ_SUBJECT_CATALOGS?.[key];
+    if(!catalog){
+     console.warn("Isi katalog mata pelajaran belum tersedia:",key);
+     flat.push({
+      class:cls.title||cls.id,
+      subject:subject.title||subject.id,
+      levels:[],
+      catalogMissing:true
+     });
+     continue;
+    }
+    const levels=Array.isArray(catalog.levels)?catalog.levels:[];
+    flat.push({
+     class:catalog.class||cls.title,
+     subject:catalog.subject||subject.title,
+     levels,
+     catalogMissing:levels.length===0
+    });
+   }catch(error){
+    // File katalog mapel boleh menyusul. Tampilkan mapelnya, bukan error seluruh aplikasi.
+    console.warn("Katalog mata pelajaran belum tersedia:",key,error);
+    flat.push({
+     class:cls.title||cls.id,
+     subject:subject.title||subject.id,
+     levels:[],
+     catalogMissing:true
+    });
+   }
   }
  }
+
  quizPackages=flat;
- if(!quizPackages.length) throw new Error("Katalog belum memiliki mata pelajaran atau BAB.");
+ if(!quizPackages.length) throw new Error("Katalog utama belum berisi kelas. Periksa data/katalog.js.");
 }
 
 const MODE_CONFIG={
@@ -377,8 +425,14 @@ function renderSubjects(k){
   if(String(s.class||"Belum ditentukan")!==selectedClass) return;
   const c=document.createElement("div");c.className="package";
   const h=document.createElement("h3");h.textContent=s.subject;
-  const p=document.createElement("p");p.className="muted";p.textContent=s.levels.length+" level tersedia";
-  const b=document.createElement("button");b.className="primary";b.textContent="Lihat level";b.disabled=!activeProfile();b.onclick=()=>renderLevels(i);
+  const p=document.createElement("p");p.className="muted";
+  p.textContent=s.levels.length
+   ? s.levels.length+" level tersedia"
+   : "Materi sedang disiapkan. BAB belum tersedia.";
+  const b=document.createElement("button");b.className="primary";
+  b.textContent=s.levels.length?"Lihat level":"Belum tersedia";
+  b.disabled=!activeProfile()||!s.levels.length;
+  if(s.levels.length)b.onclick=()=>renderLevels(i);
   c.append(h,p,b);box.append(c);
  });
 }
