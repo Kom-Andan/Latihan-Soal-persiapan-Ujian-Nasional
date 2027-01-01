@@ -12,7 +12,7 @@ window.QUIZ_CLASS_CATALOGS["kelas-1"] = [
     "catalog": "data/kelas-1/matematika/katalog.js"
   },
   {
-    "id": "pend-agama-islan",
+    "id": "pend-agama-islam",
     "title": "Pend. Agama Islam",
     "catalog": "data/kelas-1/pend-agama-islam/katalog.js"
   },
