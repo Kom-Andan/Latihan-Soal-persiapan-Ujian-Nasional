@@ -531,4 +531,142 @@ window.QUIZ_BAB_DATA["bab-4"] = {
             "A": "Katak",
             "B": "Kakaktua",
             "C": "Keledai",
-            "D
+            "D": "Keduanya (keledai dan kakaktua) bukan \"ka-\""
+          },
+          "answer": "D"
+        },
+        {
+          "question": "Pada kegiatan Membuat Kartu Nama di halaman 74–75, kita menuliskan nama binatang dan menggambar makanan kesukaannya. Pada kartu bergambar kijang di halaman 75, makanan kesukaan kijang yang digambarkan berupa ....",
+          "options": {
+            "A": "Daun / ranting berdaun",
+            "B": "Tulang sapi",
+            "C": "Es krim stroberi",
+            "D": "Kue bolu"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Jika kita membantu membuat kartu nama untuk katak dan kelinci pada halaman 74–75, huruf awal yang tepat untuk menuliskan nama mereka adalah ....",
+          "options": {
+            "A": "Huruf K / k",
+            "B": "Huruf B / b",
+            "C": "Huruf H / h",
+            "D": "Huruf C / c"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada gambar suasana pasar di halaman 76–77, banyak makanan dan barang dijual. Mengapa kita perlu membedakan makanan yang bersih dan makanan yang kotor?",
+          "options": {
+            "A": "Agar kita memilih makanan yang bersih dan aman untuk dimakan sehingga tidak mudah sakit",
+            "B": "Agar makanan yang kotor terlihat lebih besar",
+            "C": "Agar kita bisa membuang semua makanan di pasar",
+            "D": "Agar penjual menutup tokonya lebih cepat"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada gambar di halaman 76–77, makanan yang dibiarkan terbuka di tempat kotor atau terkena kotoran/kuman termasuk makanan yang ....",
+          "options": {
+            "A": "Kotor dan berisiko membawa kuman",
+            "B": "Selalu bersih dan menyehatkan",
+            "C": "Baru matang dari oven",
+            "D": "Sudah terbungkus rapi di tempat bersih"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada latihan membaca kata di halaman 81 terdapat kata kuda, kotak, kelapa, kaca, dan kita. Kata manakah yang berawalan suku kata \"ko-\"?",
+          "options": {
+            "A": "Kotak",
+            "B": "Kuda",
+            "C": "Kelapa",
+            "D": "Kita"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada latihan membaca kata di halaman 81 (kuda, kotak, kelapa, kaca, kita), pasangan kata yang berawalan \"ke-\" dan \"ki-\" secara berurutan adalah ....",
+          "options": {
+            "A": "Kelapa dan kita",
+            "B": "Kuda dan kotak",
+            "C": "Kita dan kotak",
+            "D": "Kelapa dan kuda"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada latihan membaca halaman 81, kata \"kuda\" dan \"kita\" memiliki awalan suku kata yang berbeda. Suku kata awal keduanya berturut-turut adalah ....",
+          "options": {
+            "A": "ku- dan ki-",
+            "B": "ka- dan ke-",
+            "C": "ko- dan ku-",
+            "D": "ke- dan ko-"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada bagian Jurnal Membaca Bab 3 (halaman 78–80), diceritakan tentang Kimu yang ingin membuat kue untuk Nara yang sedang sakit. Mengapa Kimu ingin membuatkan kue untuk Nara?",
+          "options": {
+            "A": "Karena Nara sedang sakit dan Kimu ingin menghibur atau memperhatikannya",
+            "B": "Karena Nara sedang berlibur ke luar negeri",
+            "C": "Karena Kimu lupa nama Nara",
+            "D": "Karena kue tersebut tidak boleh dimakan"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada halaman 80, kita diminta menggambar sesuatu yang biasa dibawa saat menengok teman atau saudara yang sakit. Kegiatan tersebut melatih kita untuk menunjukkan sikap ....",
+          "options": {
+            "A": "Peduli dan perhatian kepada teman atau saudara yang sedang sakit",
+            "B": "Tidak mau tahu saat teman sakit",
+            "C": "Mengejek teman yang sedang sakit",
+            "D": "Pergi bermain tanpa pamit"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Jika teman di sebelah kita batuk-batuk karena pilek dan lupa menutup mulut, tindakan yang paling tepat dan sopan dilakukan adalah ....",
+          "options": {
+            "A": "Mengingatkannya dengan sopan agar menutup mulut saat batuk, serta menjaga jarak aman dan mencuci tangan",
+            "B": "Berteriak keras di depannya",
+            "C": "Membuang bukunya ke lantai",
+            "D": "Tidak mencuci tangan sebelum makan"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada halaman 73, suku kata vokal yang dipelajari bersama huruf k adalah ka, ki, ku, ke, ko. Huruf vokal pada suku kata \"ki\" dan \"ko\" berturut-turut adalah ....",
+          "options": {
+            "A": "i dan o",
+            "B": "a dan u",
+            "C": "e dan i",
+            "D": "u dan a"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Jika seorang anak sudah bisa menjelaskan tentang kuman, akibat penularan penyakit, cara agar kuman tidak menyebar, membaca dan menulis suku kata ka-, ki-, ku-, ke-, ko-, serta membedakan makanan bersih dan kotor, ia sudah memenuhi tujuan belajar pada ....",
+          "options": {
+            "A": "Bab 3: Awas Kuman!",
+            "B": "Bab 1: Bunyi Apa?",
+            "C": "Bab 2: Ayo, Bermain!",
+            "D": "Bab 5: Teman Baru"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Urutan kebiasaan hidup bersih yang paling tepat saat pulang bermain dari luar rumah sebelum makan camilan di meja adalah ....",
+          "options": {
+            "A": "Langsung memegang camilan dengan tangan kotor lalu makan",
+            "B": "Mencuci tangan pakai sabun dan air bersih terlebih dahulu, lalu makan makanan yang bersih",
+            "C": "Mengusap tangan ke baju lalu makan tanpa cuci tangan",
+            "D": "Menyentuh sampah lalu langsung makan buah yang belum dicuci"
+          },
+          "answer": "B"
+        }
+      ]
+    }
+  }
+};
+
