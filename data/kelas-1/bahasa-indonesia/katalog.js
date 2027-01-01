@@ -36,6 +36,17 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
         "normal": 20,
         "hard": 30
       }
+    },
+     {
+      "title": "Level 4 - BAB 4",
+      "description": "Bermain!",
+      "dataFile": "data/kelas-1/bahasa-indonesia/bab-4.js",
+      "dataId": "bab-4",
+      "counts": {
+        "easy": 15,
+        "normal": 20,
+        "hard": 30
+      }
     }
   ]
 };
