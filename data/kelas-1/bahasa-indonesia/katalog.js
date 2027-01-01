@@ -37,7 +37,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
         "hard": 30
       },
    {
-      "title": "Level 3 - BAB 4",
+      "title": "Level 4 - BAB 4",
       "description": "Belumtahu!",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-4.js",
       "dataId": "bab-4",
