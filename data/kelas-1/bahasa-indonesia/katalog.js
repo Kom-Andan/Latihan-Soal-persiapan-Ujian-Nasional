@@ -1,7 +1,5 @@
-
 // KATALOG MATA PELAJARAN: daftar BAB/level.
 window.QUIZ_SUBJECT_CATALOGS = window.QUIZ_SUBJECT_CATALOGS || {};
-
 window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
   "class": "Kelas 1",
   "subject": "Bahasa Indonesia",
@@ -33,17 +31,6 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
       "description": "Awas Kuman!",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-3.js",
       "dataId": "bab-3",
-      "counts": {
-        "easy": 15,
-        "normal": 20,
-        "hard": 30
-      }
-    },
-    {
-      "title": "Level 4 - BAB 4",
-      "description": "Belumtahu!",
-      "dataFile": "data/kelas-1/bahasa-indonesia/bab-4.js",
-      "dataId": "bab-4",
       "counts": {
         "easy": 15,
         "normal": 20,
