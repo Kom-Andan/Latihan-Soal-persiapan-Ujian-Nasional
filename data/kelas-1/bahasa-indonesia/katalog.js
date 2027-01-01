@@ -35,7 +35,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
         "easy": 15,
         "normal": 20,
         "hard": 30
-      },
+      } },
    {
       "title": "Level 4 - BAB 4",
       "description": "Belumtahu!",
