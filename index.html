@@ -59,9 +59,8 @@ button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button
 <section class="panel"><h2>📝 Cara menambah mata pelajaran dan soal</h2><ol>
 <li>Buka folder <code>data/kelas-x/mata-pelajaran/</code> menggunakan editor teks seperti Jota Note atau Notepad.</li>
 <li>Setiap BAB memiliki satu file JavaScript, misalnya <code>bab-1.js</code>. Edit file BAB yang ingin diperbarui, lalu unggah kembali ke GitHub dengan struktur folder yang sama.</li>
-<li>Untuk menambah kelas, buat folder kelas dan katalog kelas, lalu daftarkan di <code>data/katalog.js</code>. Untuk menambah mata pelajaran, buat folder mapel beserta katalog dan daftarkan di katalog kelas. Untuk menambah BAB, buat file BAB dan daftarkan di katalog mapel.</li>
 <li>Di dalam file BAB, pertahankan format <code>modes.easy.questions</code>, <code>modes.normal.questions</code>, dan <code>modes.hard.questions</code>. Target: Easy 15 soal, Normal 20 soal, Hard 30 soal.</li>
-<li>File soal baru dimuat saat siswa menekan mode pada BAB tersebut. Katalog hanya memuat metadata, bukan kumpulan soal.</li>
+<li>File soal baru dimuat saat siswa menekan mode pada BAB tersebut. Penambahan kelas, mata pelajaran, atau BAB baru tetap perlu didaftarkan pada katalog <code>quizPackages</code> di <code>index.html</code>.</li>
 <li>Bonus dibuat otomatis dengan mengambil 30 soal secara acak dari gabungan Easy, Normal, dan Hard pada level yang sama. Jangan menulis soal bonus secara terpisah.</li>
 <li>Format soal: <code>{question:"Pertanyaan",options:{A:"Pilihan A",B:"Pilihan B",C:"Pilihan C",D:"Pilihan D"},answer:"A"}</code>.</li>
 </ol><div class="notice"><b>Aturan progres:</b> Poin maksimal Easy 100, Normal 150, Hard 250, dan Bonus 500 (dihitung sesuai persentase nilai). Nilai Easy harus 100/100 untuk membuka Normal, Hard, dan Easy level berikutnya. Bonus terbuka setelah Normal dan Hard selesai dengan nilai 100/100. Hadiah setiap mode hanya diklaim satu kali per profil; mengulang kuis tidak menggandakan poin.</div></section>
@@ -76,36 +75,92 @@ button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button
 // Bonus otomatis mengambil 30 soal acak dari gabungan 3 mode.
 // ============================================================
 // KATALOG: metadata kelas, mata pelajaran, dan BAB. Isi soal dimuat dinamis dari file terpisah.
-// Katalog bertingkat dimuat dari data/katalog.js, lalu katalog kelas dan mata pelajaran.
-let quizPackages = [];
-const catalogScriptCache = new Set();
-function loadCatalogScript(src){
- if(catalogScriptCache.has(src)) return Promise.resolve();
- return new Promise((resolve,reject)=>{
-  const script=document.createElement("script"); script.src=src; script.async=true;
-  script.onload=()=>{catalogScriptCache.add(src);resolve();};
-  script.onerror=()=>reject(new Error("Katalog gagal dimuat: "+src+". Periksa nama dan lokasi file."));
-  document.head.appendChild(script);
- });
-}
-async function loadCatalogTree(){
- await loadCatalogScript("data/katalog.js");
- const classes=window.QUIZ_CATALOG_CLASSES||[];
- const flat=[];
- for(const cls of classes){
-  await loadCatalogScript(cls.catalog);
-  const subjects=window.QUIZ_CLASS_CATALOGS?.[cls.id]||[];
-  for(const subject of subjects){
-   await loadCatalogScript(subject.catalog);
-   const key=cls.id+"/"+subject.id;
-   const catalog=window.QUIZ_SUBJECT_CATALOGS?.[key];
-   if(!catalog) throw new Error("Isi katalog tidak ditemukan: "+key);
-   flat.push({class:catalog.class||cls.title,subject:catalog.subject||subject.title,levels:catalog.levels||[]});
+const quizPackages = [
+  {
+    "class": "Kelas 1",
+    "subject": "Bahasa Indonesia",
+    "levels": [
+      {
+        "title": "Level 1 - BAB 1",
+        "description": "Bunyi Apa?",
+        "dataFile": "data/kelas-1/bahasa-indonesia/bab-1.js",
+        "dataId": "bab-1",
+        "counts": {
+          "easy": 15,
+          "normal": 20,
+          "hard": 30
+        }
+      },
+      {
+        "title": "Level 2 - BAB 2",
+        "description": "Ayo, Bermain!",
+        "dataFile": "data/kelas-1/bahasa-indonesia/bab-2.js",
+        "dataId": "bab-2",
+        "counts": {
+          "easy": 15,
+          "normal": 20,
+          "hard": 30
+        }
+      },
+      {
+        "title": "Level 3 - BAB 3",
+        "description": "Awas Kuman!",
+        "dataFile": "data/kelas-1/bahasa-indonesia/bab-3.js",
+        "dataId": "bab-3",
+        "counts": {
+          "easy": 15,
+          "normal": 20,
+          "hard": 30
+        }
+      }
+    ]
+  },
+  {
+    "class": "Kelas 4",
+    "subject": "Matematika Kelas IV • Hlm. 1 - 166",
+    "levels": [
+      {
+        "title": "Level 1 - BAB 1 - 5",
+        "description": "Bilangan Cacah, Pecahan, Pola, Pengukuran, dan Bangun Datar (s.d. Hlm. 166)",
+        "dataFile": "data/kelas-4/matematika-kelas-iv-hlm-1-166/bab-4.js",
+        "dataId": "bab-4",
+        "counts": {
+          "easy": 15,
+          "normal": 15,
+          "hard": 15
+        }
+      }
+    ]
+  },
+  {
+    "class": "Kelas 3",
+    "subject": "Contoh • Pengetahuan Umum",
+    "levels": [
+      {
+        "title": "Level 1 - BAB 1",
+        "description": "Contoh materi dasar",
+        "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-5.js",
+        "dataId": "bab-5",
+        "counts": {
+          "easy": 3,
+          "normal": 0,
+          "hard": 0
+        }
+      },
+      {
+        "title": "Level 2 - BAB 2",
+        "description": "Contoh materi lanjutan",
+        "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-6.js",
+        "dataId": "bab-6",
+        "counts": {
+          "easy": 2,
+          "normal": 0,
+          "hard": 0
+        }
+      }
+    ]
   }
- }
- quizPackages=flat;
- if(!quizPackages.length) throw new Error("Katalog belum memiliki mata pelajaran atau BAB.");
-}
+];
 
 const MODE_CONFIG={
  easy:{label:"Easy",points:100,target:15},
@@ -571,8 +626,6 @@ document.getElementById("clearHistoryBtn").onclick=()=>{
 };
 (async function initAuth(){
  document.getElementById("authPanel").classList.remove("hidden");
- try { await loadCatalogTree(); }
- catch(error) { console.error("Kesalahan katalog:",error); setAuthStatus("Gagal membaca katalog pembelajaran: "+error.message); return; }
  document.getElementById("appShell").classList.add("hidden");
  if(!supabaseClient){
   setAuthStatus("Konfigurasi Supabase belum diisi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian KONFIGURASI SUPABASE pada file index.html.");
