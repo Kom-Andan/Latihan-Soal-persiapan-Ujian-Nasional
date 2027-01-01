@@ -1,9 +1,11 @@
-// KATALOG KELAS: daftar mata pelajaran untuk kelas ini.
-window.QUIZ_CLASS_CATALOGS = window.QUIZ_CLASS_CATALOGS || {};
-window.QUIZ_CLASS_CATALOGS["kelas-3"] = [
-  {
-    "id": "contoh-pengetahuan-umum",
-    "title": "Contoh • Pengetahuan Umum",
-    "catalog": "data/kelas-3/contoh-pengetahuan-umum/katalog.js"
-  }
-];
+// KATALOG Kelas 3
+window.QUIZ_CLASS_CATALOGS = window.QUIZ_CLASS_CATALOGS || [];
+window.QUIZ_CLASS_CATALOGS.push({
+  "class": "Kelas 3",
+  "subjects": [
+    {
+      "name": "Contoh • Pengetahuan Umum",
+      "file": "data/kelas-3/contoh-pengetahuan-umum/katalog.js"
+    }
+  ]
+});

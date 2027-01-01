@@ -1,15 +1,15 @@
-// KATALOG MATA PELAJARAN: daftar BAB/level.
-window.QUIZ_SUBJECT_CATALOGS = window.QUIZ_SUBJECT_CATALOGS || {};
-window.QUIZ_SUBJECT_CATALOGS["kelas-3/contoh-pengetahuan-umum"] = {
+// KATALOG MATA PELAJARAN: Contoh • Pengetahuan Umum
+window.QUIZ_SUBJECT_CATALOGS = window.QUIZ_SUBJECT_CATALOGS || [];
+window.QUIZ_SUBJECT_CATALOGS.push({
   "class": "Kelas 3",
   "subject": "Contoh • Pengetahuan Umum",
   "levels": [
     {
       "title": "Level 1 - BAB 1",
       "description": "Contoh materi dasar",
-      "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-5.js",
-      "dataId": "bab-5",
-      "counts": {
+      "dataId": "kelas-3-contoh-pengetahuan-umum-bab-1",
+      "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-1.js",
+      "questionCounts": {
         "easy": 3,
         "normal": 0,
         "hard": 0
@@ -18,13 +18,13 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-3/contoh-pengetahuan-umum"] = {
     {
       "title": "Level 2 - BAB 2",
       "description": "Contoh materi lanjutan",
-      "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-6.js",
-      "dataId": "bab-6",
-      "counts": {
+      "dataId": "kelas-3-contoh-pengetahuan-umum-bab-2",
+      "dataFile": "data/kelas-3/contoh-pengetahuan-umum/bab-2.js",
+      "questionCounts": {
         "easy": 2,
         "normal": 0,
         "hard": 0
       }
     }
   ]
-};
+});

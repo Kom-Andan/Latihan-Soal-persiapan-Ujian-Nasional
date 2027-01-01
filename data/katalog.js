@@ -1,18 +1,15 @@
-// KATALOG UTAMA: daftar kelas. Tambahkan kelas baru di sini.
-window.QUIZ_CATALOG_CLASSES = [
+// KATALOG UTAMA: daftar kelas yang tersedia
+window.QUIZ_CLASS_FILES = [
   {
-    "id": "kelas-1",
-    "title": "Kelas 1",
-    "catalog": "data/kelas-1/katalog.js"
+    "class": "Kelas 1",
+    "file": "data/kelas-1/katalog.js"
   },
   {
-    "id": "kelas-4",
-    "title": "Kelas 4",
-    "catalog": "data/kelas-4/katalog.js"
+    "class": "Kelas 3",
+    "file": "data/kelas-3/katalog.js"
   },
   {
-    "id": "kelas-3",
-    "title": "Kelas 3",
-    "catalog": "data/kelas-3/katalog.js"
+    "class": "Kelas 4",
+    "file": "data/kelas-4/katalog.js"
   }
 ];

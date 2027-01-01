@@ -56,56 +56,39 @@ button{cursor:pointer;background:#f4e7d5;color:var(--ink);font-weight:600}button
 <section id="gamePanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h2 id="gameTitle">Kuis</h2><button id="closeGameBtn" class="small">Tutup kuis</button></div><div id="quizContent"></div><button id="submitQuizBtn" class="primary">Periksa Jawaban</button><div id="quizResult" class="hidden"></div></section>
 <section class="panel"><div class="row" style="justify-content:space-between"><h2>🧾 Riwayat Poin</h2><button id="clearHistoryBtn" class="small danger">Hapus riwayat profil ini</button></div><div class="history-wrap"><table class="history"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Nilai</th><th>Poin</th><th>Total Poin</th></tr></thead><tbody id="historyBody"><tr><td colspan="5">Pilih profil untuk melihat riwayat.</td></tr></tbody></table></div></section>
 <section class="panel"><h2>💾 Cadangan Data</h2><div class="row"><button id="exportBtn">Ekspor cadangan JSON</button><label class="row">Impor cadangan <input id="importFile" type="file" accept=".json,application/json"></label></div><p class="muted">Ekspor cadangan JSON secara berkala sebagai salinan tambahan data akun.</p></section>
-<section class="panel"><h2>📝 Cara menambah mata pelajaran dan soal</h2><ol>
-<li>Buka folder <code>data/kelas-x/mata-pelajaran/</code> menggunakan editor teks seperti Jota Note atau Notepad.</li>
-<li>Setiap BAB memiliki satu file JavaScript, misalnya <code>bab-1.js</code>. Edit file BAB yang ingin diperbarui, lalu unggah kembali ke GitHub dengan struktur folder yang sama.</li>
-<li>Untuk menambah kelas, buat folder kelas dan katalog kelas, lalu daftarkan di <code>data/katalog.js</code>. Untuk menambah mata pelajaran, buat folder mapel beserta katalog dan daftarkan di katalog kelas. Untuk menambah BAB, buat file BAB dan daftarkan di katalog mapel.</li>
-<li>Di dalam file BAB, pertahankan format <code>modes.easy.questions</code>, <code>modes.normal.questions</code>, dan <code>modes.hard.questions</code>. Target: Easy 15 soal, Normal 20 soal, Hard 30 soal.</li>
-<li>File soal baru dimuat saat siswa menekan mode pada BAB tersebut. Katalog hanya memuat metadata, bukan kumpulan soal.</li>
-<li>Bonus dibuat otomatis dengan mengambil 30 soal secara acak dari gabungan Easy, Normal, dan Hard pada level yang sama. Jangan menulis soal bonus secara terpisah.</li>
-<li>Format soal: <code>{question:"Pertanyaan",options:{A:"Pilihan A",B:"Pilihan B",C:"Pilihan C",D:"Pilihan D"},answer:"A"}</code>.</li>
+<section class="panel"><h2>📝 Struktur data pembelajaran</h2><ol>
+<li>Daftar kelas berada di <code>data/katalog.js</code>.</li>
+<li>Daftar mata pelajaran setiap kelas berada di <code>data/kelas-x/katalog.js</code>.</li>
+<li>Daftar BAB setiap mata pelajaran berada di folder mata pelajaran pada <code>katalog.js</code>.</li>
+<li>Soal Easy, Normal, dan Hard setiap BAB berada pada file <code>bab-x.js</code> masing-masing.</li>
+<li>Soal BAB dimuat saat mode kuis dipilih. Bonus tetap dibuat otomatis dari gabungan soal Easy, Normal, dan Hard.</li>
+<li>Jika menambah kelas, mata pelajaran, atau BAB, buat folder/file sesuai struktur dan daftarkan jalurnya pada katalog tingkat di atasnya.</li>
 </ol><div class="notice"><b>Aturan progres:</b> Poin maksimal Easy 100, Normal 150, Hard 250, dan Bonus 500 (dihitung sesuai persentase nilai). Nilai Easy harus 100/100 untuk membuka Normal, Hard, dan Easy level berikutnya. Bonus terbuka setelah Normal dan Hard selesai dengan nilai 100/100. Hadiah setiap mode hanya diklaim satu kali per profil; mengulang kuis tidak menggandakan poin.</div></section>
 <section class="panel"><div class="row" style="justify-content:space-between"><span class="muted" id="syncStatus">Data tersimpan online.</span><div class="row"><button class="small danger hidden" id="deleteAccountBtn" type="button">Hapus akun</button><button class="small danger" id="logoutBtn" type="button">Keluar akun</button></div></div></section>
 </div>
 <footer>Kuis Jajan SD • Profil, poin, dan progres disimpan online.</footer>
 </main></div>
-<script>
-// ============================================================
-// DAFTAR MATA PELAJARAN & SOAL
-// Isi easy: 15 soal, normal: 20 soal, hard: 30 soal.
-// Bonus otomatis mengambil 30 soal acak dari gabungan 3 mode.
-// ============================================================
-// KATALOG: metadata kelas, mata pelajaran, dan BAB. Isi soal dimuat dinamis dari file terpisah.
-// Katalog bertingkat dimuat dari data/katalog.js, lalu katalog kelas dan mata pelajaran.
-let quizPackages = [];
-const catalogScriptCache = new Set();
-function loadCatalogScript(src){
- if(catalogScriptCache.has(src)) return Promise.resolve();
- return new Promise((resolve,reject)=>{
-  const script=document.createElement("script"); script.src=src; script.async=true;
-  script.onload=()=>{catalogScriptCache.add(src);resolve();};
-  script.onerror=()=>reject(new Error("Katalog gagal dimuat: "+src+". Periksa nama dan lokasi file."));
-  document.head.appendChild(script);
- });
+<script type="module">
+await (async function loadCatalogTree(){
+ const loadScript = (src) => new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Tidak dapat memuat '+src));document.head.appendChild(s);});
+ try {
+  await loadScript('data/katalog.js');
+  window.QUIZ_CLASS_CATALOGS=[]; window.QUIZ_SUBJECT_CATALOGS=[];
+  for(const entry of window.QUIZ_CLASS_FILES||[]) await loadScript(entry.file);
+  for(const cls of window.QUIZ_CLASS_CATALOGS) for(const subject of cls.subjects||[]) await loadScript(subject.file);
+  window.QUIZ_PACKAGES=(window.QUIZ_SUBJECT_CATALOGS||[]).map(s=>({class:s.class,subject:s.subject,levels:s.levels.map(l=>({...l,modes:{}}))}));
+ } catch(err) { console.error(err); document.getElementById('selectionHelp').textContent='Gagal memuat katalog pembelajaran: '+err.message+' Periksa lokasi file data/ di GitHub.'; window.QUIZ_PACKAGES=[]; }
+})();
+const loadedBabFiles = new Set();
+async function ensureBabLoaded(level){
+ if(level.modes && Object.keys(level.modes).length) return;
+ if(loadedBabFiles.has(level.dataId) && window.QUIZ_BAB_DATA?.[level.dataId]) { level.modes=window.QUIZ_BAB_DATA[level.dataId]; return; }
+ await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=level.dataFile;s.onload=resolve;s.onerror=()=>reject(new Error('Gagal memuat '+level.dataFile));document.head.appendChild(s);});
+ const modes=window.QUIZ_BAB_DATA?.[level.dataId]; if(!modes) throw new Error('Data BAB tidak ditemukan: '+level.dataId);
+ level.modes=modes; loadedBabFiles.add(level.dataId);
 }
-async function loadCatalogTree(){
- await loadCatalogScript("data/katalog.js");
- const classes=window.QUIZ_CATALOG_CLASSES||[];
- const flat=[];
- for(const cls of classes){
-  await loadCatalogScript(cls.catalog);
-  const subjects=window.QUIZ_CLASS_CATALOGS?.[cls.id]||[];
-  for(const subject of subjects){
-   await loadCatalogScript(subject.catalog);
-   const key=cls.id+"/"+subject.id;
-   const catalog=window.QUIZ_SUBJECT_CATALOGS?.[key];
-   if(!catalog) throw new Error("Isi katalog tidak ditemukan: "+key);
-   flat.push({class:catalog.class||cls.title,subject:catalog.subject||subject.title,levels:catalog.levels||[]});
-  }
- }
- quizPackages=flat;
- if(!quizPackages.length) throw new Error("Katalog belum memiliki mata pelajaran atau BAB.");
-}
+
+const quizPackages = window.QUIZ_PACKAGES || [];
 
 const MODE_CONFIG={
  easy:{label:"Easy",points:100,target:15},
@@ -309,6 +292,7 @@ function isModeUnlocked(p,si,li,mode){
  return false;
 }
 function getModeQuestions(level,mode){
+ if(mode!=="bonus" && !Object.keys(level.modes||{}).length) return Array(level.questionCounts?.[mode]||0).fill(null);
  if(mode==="bonus"){
   const pool=["easy","normal","hard"].flatMap(m=>level.modes?.[m]?.questions||[]);
   return shuffleArray(pool).slice(0,MODE_CONFIG.bonus.target);
@@ -382,17 +366,6 @@ function renderSubjects(k){
   c.append(h,p,b);box.append(c);
  });
 }
-const loadedBabFiles = new Set();
-function loadBabData(level){
- if(level.modes && Object.keys(level.modes).length) return Promise.resolve(level);
- if(loadedBabFiles.has(level.dataId) && window.QUIZ_BAB_DATA?.[level.dataId]) { level.modes=window.QUIZ_BAB_DATA[level.dataId].modes; return Promise.resolve(level); }
- return new Promise((resolve,reject)=>{
-  const script=document.createElement("script"); script.src=level.dataFile; script.async=true;
-  script.onload=()=>{const data=window.QUIZ_BAB_DATA?.[level.dataId]; if(!data){reject(new Error("Data BAB tidak ditemukan: "+level.title));return;} level.modes=data.modes||{}; loadedBabFiles.add(level.dataId); resolve(level);};
-  script.onerror=()=>reject(new Error("Gagal memuat "+level.dataFile+". Periksa nama dan lokasi file di GitHub."));
-  document.head.appendChild(script);
- });
-}
 function renderLevels(i){
  selectedSubjectIndex=i;
  const selectedSubject=quizPackages[i],p=activeProfile();
@@ -430,18 +403,18 @@ function renderLevels(i){
   }
   const grid=document.createElement("div");grid.className="mode-grid";
   ["easy","normal","hard","bonus"].forEach(mode=>{
-   const cfg=MODE_CONFIG[mode],qs=getModeQuestions(level,mode),count=mode==="bonus"?Math.min(cfg.target,(level.counts?.easy||0)+(level.counts?.normal||0)+(level.counts?.hard||0)):(level.counts?.[mode]??qs.length),pr=getModeProgress(p,i,j,mode);
+   const cfg=MODE_CONFIG[mode],loaded=Object.keys(level.modes||{}).length>0,estimatedCount=mode==="bonus"?Math.min(MODE_CONFIG.bonus.target,["easy","normal","hard"].reduce((n,m)=>n+(level.questionCounts?.[m]||0),0)):(level.questionCounts?.[mode]||0),qs=loaded?getModeQuestions(level,mode):Array(estimatedCount).fill(null),pr=getModeProgress(p,i,j,mode);
    const unlocked=isModeUnlocked(p,i,j,mode);
    const b=document.createElement("button");
    b.className="mode-btn"+(pr.completed?" done":"")+(mode==="bonus"?" bonus":"");
-   b.disabled=!unlocked||!count;
+   b.disabled=!unlocked||!qs.length;
    const name=document.createElement("span");name.className="mode-name";name.textContent=(pr.completed?"✓ ":"")+(cfg.label);
    const info=document.createElement("span");info.className="mode-info";
-   info.textContent=count+" soal • maks "+cfg.points+" poin"+(pr.completed?" • Selesai":"")+
-    (!unlocked?" • Terkunci":(!count?" • Soal belum diisi":""));
+   info.textContent=qs.length+" soal • maks "+cfg.points+" poin"+(pr.completed?" • Selesai":"")+
+    (!unlocked?" • Terkunci":(!qs.length?" • Soal belum diisi":""));
    b.append(name,info);
-   b.title=!unlocked?"Selesaikan syarat mode sebelumnya terlebih dahulu":(!count?"Soal untuk mode ini belum tersedia":"Mulai "+cfg.label);
-   b.onclick=async()=>{const old=b.textContent;b.disabled=true;b.textContent="Memuat soal...";try{await loadBabData(level);openQuiz(i,j,mode);}catch(err){alert(err.message); }finally{b.disabled=false;b.textContent=old;}};
+   b.title=!unlocked?"Selesaikan syarat mode sebelumnya terlebih dahulu":(!qs.length?"Soal untuk mode ini belum tersedia":"Mulai "+cfg.label);
+   b.onclick=()=>openQuiz(i,j,mode);
    grid.append(b);
   });
   c.append(h,desc,materialBox,grid);box.append(c);
@@ -465,10 +438,11 @@ function deleteProfile(id){
  saveData();render();
 }
 function shuffleArray(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function openQuiz(si,li,mode){
+async function openQuiz(si,li,mode){
  const p=activeProfile(),subject=quizPackages[si],level=subject.levels[li];
  if(!p){alert("Pilih profil terlebih dahulu.");return;}
  if(!isModeUnlocked(p,si,li,mode)){alert("Mode ini masih terkunci.");return;}
+ try { await ensureBabLoaded(level); } catch(error) { console.error(error); alert("Gagal memuat soal: "+error.message); return; }
  const questions=getModeQuestions(level,mode);
  if(!questions.length){alert("Soal untuk mode ini belum tersedia.");return;}
  if(mode==="bonus"&&questions.length<MODE_CONFIG.bonus.target){
@@ -571,8 +545,6 @@ document.getElementById("clearHistoryBtn").onclick=()=>{
 };
 (async function initAuth(){
  document.getElementById("authPanel").classList.remove("hidden");
- try { await loadCatalogTree(); }
- catch(error) { console.error("Kesalahan katalog:",error); setAuthStatus("Gagal membaca katalog pembelajaran: "+error.message); return; }
  document.getElementById("appShell").classList.add("hidden");
  if(!supabaseClient){
   setAuthStatus("Konfigurasi Supabase belum diisi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian KONFIGURASI SUPABASE pada file index.html.");
