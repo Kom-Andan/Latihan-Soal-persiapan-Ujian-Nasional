@@ -348,6 +348,7 @@ function getModeProgress(p,si,li,mode){
  sp.levels[li]=sp.levels[li]||{};
  sp.levels[li][mode]=sp.levels[li][mode]||{completed:false,bestScore:0,claimed:false};
  return sp.levels[li][mode];
+}
 function isModeUnlocked(p,si,li,mode){
  // Admin dapat membuka semua mode tanpa syarat progres.
  if(isAdmin)return true;
