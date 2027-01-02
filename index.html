@@ -348,12 +348,23 @@ function getModeProgress(p,si,li,mode){
  sp.levels[li]=sp.levels[li]||{};
  sp.levels[li][mode]=sp.levels[li][mode]||{completed:false,bestScore:0,claimed:false};
  return sp.levels[li][mode];
-}
 function isModeUnlocked(p,si,li,mode){
+ // Admin dapat membuka semua mode tanpa syarat progres.
+ if(isAdmin)return true;
+
+ // Aturan normal untuk akun siswa.
  if(!p)return false;
- if(mode==="easy")return li===0||getModeProgress(p,si,li-1,"easy").bestScore===100;
- if(mode==="normal"||mode==="hard")return getModeProgress(p,si,li,"easy").bestScore===100;
- if(mode==="bonus")return getModeProgress(p,si,li,"normal").bestScore===100&&getModeProgress(p,si,li,"hard").bestScore===100;
+
+ if(mode==="easy")
+  return li===0||getModeProgress(p,si,li-1,"easy").bestScore===100;
+
+ if(mode==="normal"||mode==="hard")
+  return getModeProgress(p,si,li,"easy").bestScore===100;
+
+ if(mode==="bonus")
+  return getModeProgress(p,si,li,"normal").bestScore===100&&
+         getModeProgress(p,si,li,"hard").bestScore===100;
+
  return false;
 }
 function getModeQuestions(level,mode){
