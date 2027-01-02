@@ -3,157 +3,157 @@
 window.QUIZ_BAB_DATA = window.QUIZ_BAB_DATA || {};
 window.QUIZ_BAB_DATA["bab-4"] = {
   "title": "Level 4 - BAB 4",
-  "description": "Awas Kuman!",
+  "description": "Aku Bisa!",
   "modes": {
     "easy": {
       "questions": [
         {
-          "question": "Dalam cerita \"Awas Kuman!\", siapa tokoh yang sedang sakit pilek?",
+          "question": "Pada cerita Bab 4, binatang manakah yang menari sambil mengentakkan kaki?",
           "options": {
-            "A": "Boni",
-            "B": "Dilo",
-            "C": "Caca",
-            "D": "Gaga"
-          },
-          "answer": "B"
-        },
-        {
-          "question": "Apa yang membuat hidung Dilo terasa gatal saat ia pilek?",
-          "options": {
-            "A": "Banyak kuman di hidungnya",
-            "B": "Terkena air hujan",
-            "C": "Makan es krim",
-            "D": "Bermain ayunan"
+            "A": "Gajah",
+            "B": "Ikan",
+            "C": "Ular",
+            "D": "Semut"
           },
           "answer": "A"
         },
         {
-          "question": "Apa yang selalu dilakukan teman-teman Dilo sebelum makan buah?",
+          "question": "Gerakan apa yang dilakukan kelinci saat menari di Bab 4?",
           "options": {
-            "A": "Menyimpannya di saku",
-            "B": "Mencuci buah terlebih dahulu",
-            "C": "Melemparkannya ke lantai",
-            "D": "Menutup mata"
-          },
-          "answer": "B"
-        },
-        {
-          "question": "Begitu keluar dari kamar mandi atau toilet, apa yang tidak boleh kita lupa lakukan?",
-          "options": {
-            "A": "Melompat tinggi",
-            "B": "Cuci tangan pakai sabun",
-            "C": "Tidur di lantai",
-            "D": "Berteriak keras"
-          },
-          "answer": "B"
-        },
-        {
-          "question": "Saat bersin atau batuk, kita sebaiknya menutup mulut menggunakan ....",
-          "options": {
-            "A": "Bagian dalam lengan / siku yang ditekuk",
-            "B": "Sepatu",
-            "C": "Buku tulis",
-            "D": "Makanan"
+            "A": "Melompat",
+            "B": "Merayap",
+            "C": "Berenang",
+            "D": "Terbang"
           },
           "answer": "A"
         },
         {
-          "question": "Kata \"kuman\" jika dipenggal berdasarkan suku katanya menjadi ....",
+          "question": "Berdasarkan bacaan gerak binatang, bagaimana cara lalat dan lebah bergerak?",
           "options": {
-            "A": "ku - man",
-            "B": "kum - an",
-            "C": "k - uman",
-            "D": "ku - m - an"
+            "A": "Terbang",
+            "B": "Merayap",
+            "C": "Melompat",
+            "D": "Berjalan pelan"
           },
           "answer": "A"
         },
         {
-          "question": "Nama binatang yang berawalan suku kata \"ku-\" pada latihan halaman 63 dan 65 adalah ....",
+          "question": "Bagaimana cara kuda laut bergerak?",
           "options": {
-            "A": "Kuda",
-            "B": "Bebek",
-            "C": "Burung",
-            "D": "Sapi"
+            "A": "Berenang",
+            "B": "Terbang",
+            "C": "Melompat",
+            "D": "Merayap"
           },
           "answer": "A"
         },
         {
-          "question": "Binatang manakah pada halaman 65 yang juga diawali suku kata \"ku-\"?",
+          "question": "Bagaimana cara laba-laba bergerak?",
           "options": {
-            "A": "Kucing",
-            "B": "Ayam",
-            "C": "Ikan",
-            "D": "Kambing"
+            "A": "Merayap",
+            "B": "Terbang",
+            "C": "Berenang",
+            "D": "Melompat"
           },
           "answer": "A"
         },
         {
-          "question": "Binatang kecil bersayap yang diawali suku kata \"ku-\" pada halaman 65 adalah ....",
+          "question": "Bagaimana cara lutung bergerak?",
           "options": {
-            "A": "Kupu-kupu",
-            "B": "Katak",
-            "C": "Kijang",
-            "D": "Keledai"
+            "A": "Melompat",
+            "B": "Berenang",
+            "C": "Merayap",
+            "D": "Terbang"
           },
           "answer": "A"
         },
         {
-          "question": "Binatang bertempurung yang jalannya lambat dan diawali suku kata \"ku-\" pada halaman 65 adalah ....",
+          "question": "Dalam permainan ular naga, dua anak yang berdiri berhadapan disebut apa?",
           "options": {
-            "A": "Kura-kura",
-            "B": "Kucing",
-            "C": "Kuda",
-            "D": "Kelinci"
+            "A": "Gerbang",
+            "B": "Atap",
+            "C": "Jembatan",
+            "D": "Pagar"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali suku kata \"ka-\"?",
+          "question": "Dalam permainan ular naga, anak yang berada di barisan paling depan disebut apa?",
           "options": {
-            "A": "Katak",
-            "B": "Kelinci",
-            "C": "Kijang",
-            "D": "Kutu"
+            "A": "Kepala naga",
+            "B": "Ekor naga",
+            "C": "Gerbang naga",
+            "D": "Sayap naga"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali suku kata \"ki-\"?",
+          "question": "Dalam permainan ular naga, anak yang berada di barisan paling belakang disebut apa?",
           "options": {
-            "A": "Kijang",
-            "B": "Katak",
-            "C": "Keledai",
-            "D": "Kutu"
+            "A": "Ekor naga",
+            "B": "Kepala naga",
+            "C": "Gerbang naga",
+            "D": "Guru naga"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali suku kata \"ke-\"?",
+          "question": "Huruf kapital dari huruf l adalah ....",
           "options": {
-            "A": "Keledai",
-            "B": "Katak",
-            "C": "Kijang",
-            "D": "Kakaktua"
+            "A": "L",
+            "B": "I",
+            "C": "T",
+            "D": "H"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 81, kata manakah yang diawali suku kata \"ko-\"?",
+          "question": "Kata \"laba-laba\" diawali dengan suku kata ....",
           "options": {
-            "A": "Kuda",
-            "B": "Kotak",
-            "C": "Kelapa",
-            "D": "Kita"
+            "A": "la-",
+            "B": "li-",
+            "C": "lu-",
+            "D": "le-"
           },
-          "answer": "B"
+          "answer": "A"
         },
         {
-          "question": "Pada bagian Jurnal Membaca Bab 3 (halaman 78–80), judul buku yang diceritakan adalah ....",
+          "question": "Jika kita melengkapi nama binatang \"... -pan\" untuk hewan berkaki banyak di latihan menulis, suku kata yang tepat adalah ....",
           "options": {
-            "A": "Kue Kimu",
+            "A": "li-",
+            "B": "la-",
+            "C": "lu-",
+            "D": "le-"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Jika kita melengkapi nama binatang \"... -wak\", suku kata yang tepat adalah ....",
+          "options": {
+            "A": "lu-",
+            "B": "la-",
+            "C": "li-",
+            "D": "le-"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada latihan membaca kata di akhir Bab 4, manakah kata yang diawali suku kata \"lo-\"?",
+          "options": {
+            "A": "Lobak",
+            "B": "Lupa",
+            "C": "Lari",
+            "D": "Lega"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Pada bagian Jurnal Membaca Bab 4, judul buku yang diceritakan adalah ....",
+          "options": {
+            "A": "Bukan Salah Laba-Laba",
             "B": "Biji Merah Luna",
-            "C": "Aku Sudah Besar",
-            "D": "Namaku Kali"
+            "C": "Kue Kimu",
+            "D": "Aku Sudah Besar"
           },
           "answer": "A"
         }
@@ -162,202 +162,202 @@ window.QUIZ_BAB_DATA["bab-4"] = {
     "normal": {
       "questions": [
         {
-          "question": "Pada awal cerita \"Awas Kuman!\" (halaman 57–58), apa yang terjadi saat Dilo bersin (\"Hatsyi!\")?",
+          "question": "Pada awal cerita Bab 4, suara \"BUM! BUM!\" berasal dari binatang yang sedang ....",
           "options": {
-            "A": "Kuman menyebar ke mana-mana",
-            "B": "Semua kuman langsung menghilang di udara",
-            "C": "Dilo menjadi bisa terbang",
-            "D": "Papan tulis berubah menjadi biru"
+            "A": "Menari dan mengentakkan kaki",
+            "B": "Tidur di dalam gua",
+            "C": "Minum air di sungai",
+            "D": "Bersembunyi di balik batu"
           },
           "answer": "A"
         },
         {
-          "question": "Pada cerita di halaman 59, apa saja dua kebiasaan baik yang dilakukan teman-teman Dilo agar terhindar dari kuman?",
+          "question": "Pada cerita gerak binatang, binatang manakah yang menari dengan gerakan \"Wus, wus!\"?",
           "options": {
-            "A": "Mencuci buah sebelum dimakan dan mencuci tangan",
-            "B": "Membuang buah dan tidur sepanjang hari",
-            "C": "Bermain hujan tanpa payung dan tidak mencuci tangan",
-            "D": "Menyimpan makanan di lantai yang kotor"
+            "A": "Burung",
+            "B": "Gajah",
+            "C": "Kuda laut",
+            "D": "Laba-laba"
           },
           "answer": "A"
         },
         {
-          "question": "Pada gambar di halaman 60 (\"Daaah, kuman!\"), tindakan apa yang terlihat untuk menjaga kebersihan?",
+          "question": "Pada cerita gerak binatang, binatang manakah yang berdansa dengan bunyi \"Ca-ca-ca!\"?",
           "options": {
-            "A": "Membuang sampah/tisu ke tempat sampah dan mencuci tangan dengan sabun dan air mengalir",
-            "B": "Membiarkan sampah berserakan di meja",
-            "C": "Mengusap tangan kotor ke baju teman",
-            "D": "Memakan buah yang jatuh ke tanah tanpa dicuci"
+            "A": "Monyet",
+            "B": "Kelinci",
+            "C": "Lutung",
+            "D": "Lebah"
           },
           "answer": "A"
         },
         {
-          "question": "Mengapa kita tidak boleh menyebarkan kuman kepada orang lain?",
+          "question": "Pasangan binatang dan cara bergeraknya yang tepat adalah ....",
           "options": {
-            "A": "Karena kuman bisa membuat orang lain tertular penyakit dan ikut sakit",
-            "B": "Karena kuman membuat baju menjadi harum",
-            "C": "Karena kuman adalah mainan yang mahal",
-            "D": "Karena kuman membuat suara jadi merdu"
+            "A": "Laba-laba merayap",
+            "B": "Kuda laut terbang",
+            "C": "Lebah melompat",
+            "D": "Lutung berenang"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 67–68, bagaimana cara yang benar saat batuk atau bersin agar kuman tidak menyebar?",
+          "question": "Di antara binatang berikut, manakah yang bergerak dengan cara terbang?",
           "options": {
-            "A": "Menutup mulut dan hidung dengan bagian dalam lengan (menekuk siku)",
-            "B": "Menghadap ke arah wajah teman lalu berteriak",
-            "C": "Mengusapkannya ke meja belajar",
-            "D": "Meniupkan ke arah makanan"
+            "A": "Lalat dan lebah",
+            "B": "Kuda laut dan ikan",
+            "C": "Laba-laba dan cacing",
+            "D": "Lutung dan kelinci"
           },
           "answer": "A"
         },
         {
-          "question": "Kapan saja kita perlu mencuci tangan menurut bacaan di halaman 72?",
+          "question": "Pada permainan ular naga, nama yang biasa dipilih oleh dua anak penjaga gerbang adalah ....",
           "options": {
-            "A": "Setelah dari kamar mandi/toilet, sebelum makan, sepulang bermain, dan sebelum tidur",
-            "B": "Hanya saat hari Minggu saja",
-            "C": "Saat tangan sudah bersih dan tidak perlu sabun",
-            "D": "Hanya ketika diminta teman"
+            "A": "Lebah dan laba-laba",
+            "B": "Kucing dan anjing",
+            "C": "Gajah dan kelinci",
+            "D": "Burung dan ikan"
           },
           "answer": "A"
         },
         {
-          "question": "Saat mencuci tangan pada halaman 72, bagaimana cara melakukannya agar bersih?",
+          "question": "Kapan gerbang menangkap ekor naga saat bermain ular naga?",
           "options": {
-            "A": "Terburu-buru dan tidak memakai sabun",
-            "B": "Sampai bersih dengan sabun dan air, tidak harus cepat-cepat",
-            "C": "Hanya mencelupkan satu jari sebentar saja",
-            "D": "Mengeringkannya di baju kotor"
-          },
-          "answer": "B"
-        },
-        {
-          "question": "Pada halaman 63, kata \"kuman\" jika diuraikan menjadi suku kata adalah ....",
-          "options": {
-            "A": "ku - man",
-            "B": "kum - an",
-            "C": "k - u - m - a - n",
-            "D": "ku - ma - n"
+            "A": "Ketika lagu sudah berakhir",
+            "B": "Sebelum barisan dibentuk",
+            "C": "Saat semua anak duduk diam",
+            "D": "Ketika bel pulang berbunyi"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan halaman 64, suku kata yang dilatihkan untuk dibaca dan ditulis berulang adalah ....",
+          "question": "Setelah tertangkap dan memilih secara berbisik, ke mana ekor naga berdiri?",
           "options": {
-            "A": "ku",
-            "B": "ba",
-            "C": "ha",
-            "D": "ca"
+            "A": "Di belakang gerbang laba-laba atau gerbang lebah yang dipilih",
+            "B": "Di tengah lapangan sendirian",
+            "C": "Di luar area bermain",
+            "D": "Di atas kursi guru"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... da\" untuk gambar hewan berkaki empat yang biasa ditunggangi, suku kata awalnya adalah ....",
+          "question": "Dalam permainan ular naga, bagian barisan yang menjadi kepala naga yang baru setelah permainan adalah ....",
           "options": {
-            "A": "ku-",
-            "B": "ka-",
-            "C": "ki-",
-            "D": "ke-"
+            "A": "Gerbang yang lebih panjang",
+            "B": "Anak yang paling pelan",
+            "C": "Anak yang membawa buku",
+            "D": "Anak yang duduk di pinggir"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... pu ... pu\", suku kata yang tepat untuk melengkapinya adalah ....",
+          "question": "Sikap yang harus dijaga saat bermain ular naga bersama teman adalah ....",
           "options": {
-            "A": "ku",
-            "B": "ka",
-            "C": "ki",
-            "D": "ko"
+            "A": "Berbicara dan bermain dengan baik serta sopan",
+            "B": "Mendorong teman agar cepat keluar",
+            "C": "Berteriak dan tidak mau antre",
+            "D": "Menyembunyikan tali atau barisan"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... ... ra\", suku kata yang tepat untuk melengkapinya adalah ....",
+          "question": "Pada latihan membaca suku kata Bab 4, kata \"laba-laba\" jika dipenggal menjadi ....",
           "options": {
-            "A": "ku - ku",
-            "B": "ka - ka",
-            "C": "ki - ki",
-            "D": "ko - ko"
+            "A": "la - ba - la - ba",
+            "B": "lab - a - lab - a",
+            "C": "l - aba - l - aba",
+            "D": "la - b - a - la - b - a"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali dengan suku kata \"ki-\"?",
+          "question": "Jika kita melengkapi \"... ba - ... ba\", suku kata yang tepat adalah ....",
           "options": {
-            "A": "Kijang",
-            "B": "Katak",
-            "C": "Keledai",
-            "D": "Kutu"
+            "A": "la dan la",
+            "B": "li dan li",
+            "C": "lu dan lu",
+            "D": "le dan le"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali dengan suku kata \"ke-\"?",
+          "question": "Nama ikan yang ada pada latihan menulis suku kata di Bab 4 adalah ....",
           "options": {
-            "A": "Keledai",
-            "B": "Katak",
-            "C": "Kijang",
-            "D": "Kakaktua"
+            "A": "Ikan lele",
+            "B": "Ikan hiu",
+            "C": "Ikan pari",
+            "D": "Ikan mas"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, binatang manakah yang diawali dengan suku kata \"ka-\" dan \"ku-\" secara berurutan?",
+          "question": "Jika kita melengkapi \"ikan ... ...\", suku kata yang tepat untuk melengkapinya adalah ....",
           "options": {
-            "A": "Katak dan kutu",
-            "B": "Kijang dan keledai",
-            "C": "Keledai dan kakaktua",
-            "D": "Kutu dan kijang"
+            "A": "le - le",
+            "B": "la - la",
+            "C": "li - li",
+            "D": "lu - lu"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 74–75 (Membuat Kartu Nama), kita diminta menuliskan nama binatang dan menggambar makanan kesukaannya. Makanan kesukaan kijang pada gambar halaman 75 adalah ....",
+          "question": "Kata \"lidah\" dan \"lupa\" berturut-turut diawali suku kata ....",
           "options": {
-            "A": "Daun / ranting berdaun",
-            "B": "Tulang ikan",
-            "C": "Es krim cokelat",
-            "D": "Roti keju"
+            "A": "li- dan lu-",
+            "B": "la- dan le-",
+            "C": "lo- dan la-",
+            "D": "lu- dan li-"
           },
           "answer": "A"
         },
         {
-          "question": "Pada gambar suasana pasar di halaman 76–77, makanan yang bersih adalah makanan yang ....",
+          "question": "Kata \"lega\" diawali dengan suku kata ....",
           "options": {
-            "A": "Terjaga kebersihannya dan tidak terkena kotoran atau kuman",
-            "B": "Jatuh ke tanah dan dihinggapi lalat/kotoran",
-            "C": "Dibiarkan terbuka di tempat kotor",
-            "D": "Dipegang dengan tangan yang penuh kuman"
+            "A": "le-",
+            "B": "la-",
+            "C": "li-",
+            "D": "lo-"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca kata di halaman 81, kata manakah yang diawali suku kata \"ko-\"?",
+          "question": "Pada kegiatan mengamati mendorong dan menarik barang, kegiatan mendorong ditandai dengan ....",
           "options": {
-            "A": "Kotak",
-            "B": "Kuda",
-            "C": "Kelapa",
-            "D": "Kita"
+            "A": "Tanda silang",
+            "B": "Tanda centang",
+            "C": "Lingkaran biru",
+            "D": "Garis putus-putus"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca kata di halaman 81, kata \"kelapa\" dan \"kita\" berturut-turut diawali suku kata ....",
+          "question": "Pada kegiatan mengamati mendorong dan menarik barang, kegiatan menarik ditandai dengan ....",
           "options": {
-            "A": "ke- dan ki-",
-            "B": "ka- dan ku-",
-            "C": "ko- dan ka-",
-            "D": "ku- dan ke-"
+            "A": "Tanda centang",
+            "B": "Tanda silang",
+            "C": "Bintang merah",
+            "D": "Kotak kosong"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman Jurnal Membaca Bab 3 (halaman 79), diceritakan tentang Kimu yang ingin membuat kue karena temannya yang bernama Nara sedang ....",
+          "question": "Pada Jurnal Membaca Bab 4, di mana Naya menemukan sarang laba-laba?",
           "options": {
-            "A": "Sakit",
-            "B": "Berlibur ke pantai",
-            "C": "Menang lomba lari",
-            "D": "Pindah rumah"
+            "A": "Di bawah tempat tidur",
+            "B": "Di dalam kulkas",
+            "C": "Di atas pohon mangga",
+            "D": "Di dalam tas sekolah"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Saat akan berbicara di kelas pada pelajaran Bab 4, kita sebaiknya ....",
+          "options": {
+            "A": "Mengangkat tangan meminta izin dan menunggu teman selesai berbicara",
+            "B": "Memotong ucapan teman dengan keras",
+            "C": "Berdiri sambil berteriak",
+            "D": "Menutup telinga teman"
           },
           "answer": "A"
         }
@@ -366,307 +366,306 @@ window.QUIZ_BAB_DATA["bab-4"] = {
     "hard": {
       "questions": [
         {
-          "question": "Pada cerita \"Awas Kuman!\" (halaman 57–58), Dilo sedang sakit pilek sehingga hidungnya terasa gatal karena ada banyak kuman. Ketika Dilo bersin (\"Hatsyi!\"), apa yang terjadi pada kuman-kuman tersebut?",
+          "question": "Pada parade binatang di Bab 4, gajah menari dengan mengentakkan kaki sedangkan kelinci melompat. Apa kesamaan kedua gerakan tersebut?",
           "options": {
-            "A": "Kuman menyebar ke mana-mana di sekitar tempat Dilo",
-            "B": "Semua kuman langsung masuk ke dalam tas sekolah",
-            "C": "Kuman berubah menjadi butiran air hujan",
-            "D": "Kuman tidak bisa bergerak sama sekali"
+            "A": "Keduanya termasuk gerakan tubuh yang bisa ditirukan saat menari",
+            "B": "Keduanya dilakukan di dalam air saja",
+            "C": "Keduanya menggunakan sayap",
+            "D": "Keduanya tidak memakai kaki"
           },
           "answer": "A"
         },
         {
-          "question": "Bandingkan sikap Dilo yang bersin terbuka dengan sikap teman-temannya pada halaman 59. Apa yang selalu dilakukan teman-temannya Dilo agar tetap sehat?",
+          "question": "Bandingkan cara bergerak kuda laut dan laba-laba pada bacaan Bab 4. Perbedaan utamanya adalah ....",
           "options": {
-            "A": "Mencuci buah sebelum dimakan dan mencuci tangan",
-            "B": "Menyimpan buah di lantai dan tidak mencuci tangan",
-            "C": "Memakan buah kotor tanpa dicuci",
-            "D": "Bermain di tempat sampah"
+            "A": "Kuda laut berenang, sedangkan laba-laba merayap",
+            "B": "Kuda laut terbang, sedangkan laba-laba melompat",
+            "C": "Kuda laut merayap, sedangkan laba-laba berenang",
+            "D": "Kuda laut melompat, sedangkan laba-laba terbang"
           },
           "answer": "A"
         },
         {
-          "question": "Pada gambar \"Daaah, kuman!\" di halaman 60, ada dua kebiasaan menjaga kebersihan yang digambarkan. Kedua kebiasaan tersebut adalah ....",
+          "question": "Jika seekor burung menari dengan gerakan \"Wus, wus!\" dan lalat bergerak dengan cara terbang, bagian tubuh yang paling berperan adalah ....",
           "options": {
-            "A": "Membuang sampah/tisu ke tempat sampah dan mencuci tangan dengan sabun serta air",
-            "B": "Membiarkan sampah menumpuk dan menyentuh makanan dengan tangan kotor",
-            "C": "Meniup tisu kotor ke udara dan mengeringkan tangan di baju teman",
-            "D": "Mencuci sepatu saja dan tidak mencuci tangan"
+            "A": "Sayap",
+            "B": "Sirip",
+            "C": "Cangkang",
+            "D": "Ekor panjang"
           },
           "answer": "A"
         },
         {
-          "question": "Mengapa kita tidak boleh menyebarkan kuman kepada orang lain?",
+          "question": "Pada kalimat \"Lutung melompat.\" dan \"Laba-laba merayap.\", kata kerja yang menunjukkan gerakan pada kedua kalimat tersebut berturut-turut adalah ....",
           "options": {
-            "A": "Karena kuman dapat menularkan penyakit sehingga orang lain bisa ikut sakit",
-            "B": "Karena kuman membuat pakaian menjadi wangi",
-            "C": "Karena kuman adalah teman bermain yang lucu",
-            "D": "Karena kuman membuat kita cepat mengantuk"
+            "A": "Melompat dan merayap",
+            "B": "Terbang dan berenang",
+            "C": "Berlari dan duduk",
+            "D": "Menari dan menyanyi"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 67–68, terdapat petunjuk saat batuk atau bersin: \"Jangan lupa tutup mulut dengan lengan kalian.\" dan \"Tekuk siku dan batuk ke bagian dalam lengan.\" Mengapa cara ini dianjurkan?",
+          "question": "Di antara binatang berikut, manakah yang tidak termasuk hewan bersayap pada bacaan gerak Bab 4?",
           "options": {
-            "A": "Agar percikan kuman tidak menyebar ke udara atau mengenai teman dan benda di sekitar",
-            "B": "Agar lengan menjadi basah terkena air",
-            "C": "Agar suara batuk terdengar paling keras",
-            "D": "Agar kita bisa berdiri sambil melompat"
+            "A": "Lutung",
+            "B": "Lalat",
+            "C": "Lebah",
+            "D": "Burung"
           },
           "answer": "A"
         },
         {
-          "question": "Perhatikan waktu-waktu penting untuk mencuci tangan pada halaman 72: setelah dari kamar mandi/toilet, sebelum menyentuh makanan, sepulang bepergian/bermain, dan sebelum tidur. Manakah yang bukan waktu mencuci tangan yang disebutkan?",
+          "question": "Perhatikan aturan bermain ular naga: (1) kepala dan badan naga masuk gerbang sambil bernyanyi, (2) gerbang menangkap ekor naga saat lagu berakhir, (3) ekor naga memilih laba-laba atau lebah. Urutan tersebut menunjukkan ....",
           "options": {
-            "A": "Sebelum menyentuh makanan",
-            "B": "Sepulang dari bepergian atau bermain",
-            "C": "Sebelum tidur",
-            "D": "Saat sedang tidur pulas"
-          },
-          "answer": "D"
-        },
-        {
-          "question": "Menurut bacaan di halaman 72, mencuci tangan tidak harus dilakukan terburu-buru atau cepat-cepat. Mengapa demikian?",
-          "options": {
-            "A": "Karena mencuci tangan harus sampai bersih agar kuman hilang dengan baik",
-            "B": "Karena air keran selalu mengalir sangat lambat",
-            "C": "Karena sabun tidak boleh terkena air",
-            "D": "Karena kita harus menyanyikan lagu panjang sebelum makan"
+            "A": "Aturan bermain yang berurutan agar permainan tertib",
+            "B": "Cara membuat kartu nama",
+            "C": "Langkah mencuci tangan",
+            "D": "Cara membaca peta"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca halaman 63, kata \"kuman\" jika dipenggal per suku kata menjadi \"ku - man\". Suku kata awal dan akhirnya berturut-turut adalah ....",
+          "question": "Mengapa ekor naga diminta memilih antara laba-laba atau lebah secara berbisik?",
           "options": {
-            "A": "ku- dan -man",
-            "B": "kum- dan -an",
-            "C": "ka- dan -man",
-            "D": "ko- dan -man"
+            "A": "Agar permainan tetap seru dan tidak membocorkan pilihannya keras-keras",
+            "B": "Karena ia tidak boleh berbicara lagi selamanya",
+            "C": "Agar lagu ular naga berhenti di tengah jalan",
+            "D": "Karena ia lupa nama teman-temannya"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan halaman 64, kita membaca dan menuliskan suku kata \"ku\". Jika suku kata \"ku\" digabung dengan kata yang sama menjadi \"kuku\", kata tersebut terdiri dari dua suku kata yaitu ....",
+          "question": "Jika barisan di belakang gerbang lebah lebih panjang daripada gerbang laba-laba setelah beberapa putaran, bagian mana yang menjadi kepala naga baru?",
           "options": {
-            "A": "ku - ku",
-            "B": "ka - ka",
-            "C": "ki - ki",
-            "D": "ke - ke"
+            "A": "Gerbang yang lebih panjang",
+            "B": "Anak yang paling diam",
+            "C": "Penonton di pinggir",
+            "D": "Anak yang duduk di kursi"
           },
           "answer": "A"
         },
         {
-          "question": "Perhatikan nama-nama binatang pada halaman 65: kuda, kucing, kupu-kupu, dan kura-kura. Semuanya memiliki kesamaan pada bagian awal namanya, yaitu diawali dengan ....",
+          "question": "Saat bermain ular naga, mengapa kita harus menunggu teman selesai berbicara dan mengangkat tangan sebelum bicara?",
           "options": {
-            "A": "Suku kata ku-",
-            "B": "Suku kata ba-",
-            "C": "Suku kata ha-",
-            "D": "Suku kata ca-"
+            "A": "Agar suasana tertib, saling menghargai, dan tidak saling berebut suara",
+            "B": "Agar waktu istirahat menjadi lebih singkat",
+            "C": "Agar lagu tidak perlu dinyanyikan",
+            "D": "Agar barisan menjadi berantakan"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... da\" (hewan berkaki empat yang biasa ditunggangi) dan \"... cing\" (hewan peliharaan yang suka mengeong), suku kata yang tepat untuk mengisi bagian kosong keduanya adalah ....",
+          "question": "Pada lagu \"Ular Naga\", baris \"Umpan yang lezat itulah yang dicari\" menggambarkan ....",
           "options": {
-            "A": "ku",
-            "B": "ka",
-            "C": "ki",
-            "D": "ko"
+            "A": "Bagian lirik lagu yang dinyanyikan bersama saat bermain",
+            "B": "Cara menulis huruf kapital L",
+            "C": "Nama makanan di kantin",
+            "D": "Aturan memakai helm"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... pu ... pu\" (serangga bersayap warna-warni), suku kata yang tepat untuk melengkapi kedua bagian kosong tersebut adalah ....",
+          "question": "Pada kalimat \"Lalat terbang. Kuda laut berenang.\", huruf kapital L muncul pada ....",
           "options": {
-            "A": "ku dan ku",
-            "B": "ka dan ka",
-            "C": "ki dan ki",
-            "D": "ke dan ke"
+            "A": "Awal kalimat \"Lalat\"",
+            "B": "Kata \"terbang\"",
+            "C": "Kata \"berenang\"",
+            "D": "Akhir kalimat"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita melengkapi nama binatang pada halaman 65: \"... ... ra\" (hewan bertempurung keras yang berjalan pelan), bagian kosong tersebut dilengkapi dengan suku kata ....",
+          "question": "Pada latihan suku kata Bab 4, kata \"laba-laba\" tersusun dari pengulangan suku kata ....",
           "options": {
-            "A": "ku dan ku",
-            "B": "bi dan ru",
-            "C": "bo dan la",
-            "D": "ha dan ti"
+            "A": "la dan ba",
+            "B": "li dan bu",
+            "C": "lu dan bo",
+            "D": "le dan bi"
           },
           "answer": "A"
         },
         {
-          "question": "Perhatikan daftar binatang pada halaman 73: katak, keledai, kelinci, kutu, kijang, dan kakaktua. Binatang manakah yang diawali suku kata \"ki-\"?",
+          "question": "Jika kita melengkapi \"... -wak\" untuk nama binatang di halaman 105, kata lengkap yang terbentuk adalah ....",
           "options": {
-            "A": "Kijang",
-            "B": "Katak",
-            "C": "Keledai",
-            "D": "Kutu"
+            "A": "Luwak",
+            "B": "Lipan",
+            "C": "Lele",
+            "D": "Lalat"
           },
           "answer": "A"
         },
         {
-          "question": "Pada daftar binatang halaman 73 (katak, keledai, kelinci, kutu, kijang, kakaktua), binatang manakah yang diawali suku kata \"ke-\"?",
+          "question": "Jika kita melengkapi \"... -pan\" untuk nama binatang di halaman 105, kata lengkap yang terbentuk adalah ....",
           "options": {
-            "A": "Keledai",
-            "B": "Katak",
-            "C": "Kijang",
-            "D": "Kutu"
+            "A": "Lipan",
+            "B": "Luwak",
+            "C": "Lele",
+            "D": "Lobak"
           },
           "answer": "A"
         },
         {
-          "question": "Pada daftar binatang halaman 73 (katak, keledai, kelinci, kutu, kijang, kakaktua), binatang manakah yang berawalan suku kata \"ka-\" dan \"ku-\"?",
+          "question": "Pasangan suku kata awal untuk kata \"lipan\", \"luwak\", dan \"lele\" berturut-turut adalah ....",
           "options": {
-            "A": "Katak dan kutu",
-            "B": "Kijang dan keledai",
-            "C": "Keledai dan kakaktua",
-            "D": "Kelinci dan kijang"
+            "A": "li-, lu-, dan le-",
+            "B": "la-, le-, dan li-",
+            "C": "lu-, la-, dan lo-",
+            "D": "le-, li-, dan la-"
           },
           "answer": "A"
         },
         {
-          "question": "Di antara binatang-binatang di halaman 73 berikut, manakah yang diawali huruf k tetapi suku kata pertamanya bukan \"ka-\"?",
+          "question": "Di antara kata-kata berikut, manakah yang diawali suku kata \"lo-\"?",
           "options": {
-            "A": "Katak",
-            "B": "Kakaktua",
-            "C": "Keledai",
-            "D": "Keduanya (keledai dan kakaktua) bukan \"ka-\""
-          },
-          "answer": "D"
-        },
-        {
-          "question": "Pada kegiatan Membuat Kartu Nama di halaman 74–75, kita menuliskan nama binatang dan menggambar makanan kesukaannya. Pada kartu bergambar kijang di halaman 75, makanan kesukaan kijang yang digambarkan berupa ....",
-          "options": {
-            "A": "Daun / ranting berdaun",
-            "B": "Tulang sapi",
-            "C": "Es krim stroberi",
-            "D": "Kue bolu"
+            "A": "Lobak",
+            "B": "Lupa",
+            "C": "Lari",
+            "D": "Lidah"
           },
           "answer": "A"
         },
         {
-          "question": "Jika kita membantu membuat kartu nama untuk katak dan kelinci pada halaman 74–75, huruf awal yang tepat untuk menuliskan nama mereka adalah ....",
+          "question": "Pada daftar kata akhir Bab 4 (lupa, lidah, lobak, lari, lega), kata manakah yang menunjukkan nama sayuran/umbi?",
           "options": {
-            "A": "Huruf K / k",
-            "B": "Huruf B / b",
-            "C": "Huruf H / h",
-            "D": "Huruf C / c"
+            "A": "Lobak",
+            "B": "Lari",
+            "C": "Lega",
+            "D": "Lupa"
           },
           "answer": "A"
         },
         {
-          "question": "Pada gambar suasana pasar di halaman 76–77, banyak makanan dan barang dijual. Mengapa kita perlu membedakan makanan yang bersih dan makanan yang kotor?",
+          "question": "Pada daftar kata akhir Bab 4 (lupa, lidah, lobak, lari, lega), kata manakah yang menunjukkan perasaan tenang atau tidak terbebani?",
           "options": {
-            "A": "Agar kita memilih makanan yang bersih dan aman untuk dimakan sehingga tidak mudah sakit",
-            "B": "Agar makanan yang kotor terlihat lebih besar",
-            "C": "Agar kita bisa membuang semua makanan di pasar",
-            "D": "Agar penjual menutup tokonya lebih cepat"
+            "A": "Lega",
+            "B": "Lidah",
+            "C": "Lobak",
+            "D": "Lari"
           },
           "answer": "A"
         },
         {
-          "question": "Pada gambar di halaman 76–77, makanan yang dibiarkan terbuka di tempat kotor atau terkena kotoran/kuman termasuk makanan yang ....",
+          "question": "Pada daftar kata akhir Bab 4 (lupa, lidah, lobak, lari, lega), kata manakah yang merupakan bagian tubuh di dalam mulut?",
           "options": {
-            "A": "Kotor dan berisiko membawa kuman",
-            "B": "Selalu bersih dan menyehatkan",
-            "C": "Baru matang dari oven",
-            "D": "Sudah terbungkus rapi di tempat bersih"
+            "A": "Lidah",
+            "B": "Lupa",
+            "C": "Lobak",
+            "D": "Lari"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca kata di halaman 81 terdapat kata kuda, kotak, kelapa, kaca, dan kita. Kata manakah yang berawalan suku kata \"ko-\"?",
+          "question": "Jika kita membandingkan kata \"lari\" dan \"lupa\", keduanya memiliki kesamaan pada ....",
           "options": {
-            "A": "Kotak",
-            "B": "Kuda",
-            "C": "Kelapa",
-            "D": "Kita"
+            "A": "Suku kata awal la- dan lu- sama-sama berawalan huruf l",
+            "B": "Jumlah hurufnya berbeda satu",
+            "C": "Keduanya adalah nama binatang",
+            "D": "Keduanya diakhiri huruf k"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca kata di halaman 81 (kuda, kotak, kelapa, kaca, kita), pasangan kata yang berawalan \"ke-\" dan \"ki-\" secara berurutan adalah ....",
+          "question": "Pada kegiatan mengamati gambar Bab 4, jika kita melihat seseorang menarik gerobak ke arahnya, tanda yang diberikan adalah ....",
           "options": {
-            "A": "Kelapa dan kita",
-            "B": "Kuda dan kotak",
-            "C": "Kita dan kotak",
-            "D": "Kelapa dan kuda"
+            "A": "Centang",
+            "B": "Silang",
+            "C": "Tanda tanya",
+            "D": "Tanda seru"
           },
           "answer": "A"
         },
         {
-          "question": "Pada latihan membaca halaman 81, kata \"kuda\" dan \"kita\" memiliki awalan suku kata yang berbeda. Suku kata awal keduanya berturut-turut adalah ....",
+          "question": "Jika kita melihat seseorang mendorong kotak ke depan, tanda yang diberikan pada latihan Bab 4 adalah ....",
           "options": {
-            "A": "ku- dan ki-",
-            "B": "ka- dan ke-",
-            "C": "ko- dan ku-",
-            "D": "ke- dan ko-"
+            "A": "Silang",
+            "B": "Centang",
+            "C": "Huruf L",
+            "D": "Lingkaran"
           },
           "answer": "A"
         },
         {
-          "question": "Pada bagian Jurnal Membaca Bab 3 (halaman 78–80), diceritakan tentang Kimu yang ingin membuat kue untuk Nara yang sedang sakit. Mengapa Kimu ingin membuatkan kue untuk Nara?",
+          "question": "Mengapa kita perlu memberi tanda berbeda antara mendorong dan menarik pada latihan halaman 103?",
           "options": {
-            "A": "Karena Nara sedang sakit dan Kimu ingin menghibur atau memperhatikannya",
-            "B": "Karena Nara sedang berlibur ke luar negeri",
-            "C": "Karena Kimu lupa nama Nara",
-            "D": "Karena kue tersebut tidak boleh dimakan"
+            "A": "Untuk membedakan dua arah gaya/gerakan benda sesuai petunjuk guru",
+            "B": "Karena mendorong selalu salah di semua tempat",
+            "C": "Karena menarik tidak boleh dilakukan anak-anak",
+            "D": "Karena gambarnya tidak berwarna"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 80, kita diminta menggambar sesuatu yang biasa dibawa saat menengok teman atau saudara yang sakit. Kegiatan tersebut melatih kita untuk menunjukkan sikap ....",
+          "question": "Pada Jurnal Membaca Bab 4, cerita \"Bukan Salah Laba-Laba\" menceritakan Naya yang menemukan sarang laba-laba di bawah tempat tidur. Kegiatan menyapu kolong tempat tidur menunjukkan ....",
           "options": {
-            "A": "Peduli dan perhatian kepada teman atau saudara yang sedang sakit",
-            "B": "Tidak mau tahu saat teman sakit",
-            "C": "Mengejek teman yang sedang sakit",
-            "D": "Pergi bermain tanpa pamit"
+            "A": "Membersihkan tempat yang jarang terlihat",
+            "B": "Membiarkan debu menumpuk",
+            "C": "Menyembunyikan mainan selamanya",
+            "D": "Merusak tempat tidur"
           },
           "answer": "A"
         },
         {
-          "question": "Jika teman di sebelah kita batuk-batuk karena pilek dan lupa menutup mulut, tindakan yang paling tepat dan sopan dilakukan adalah ....",
+          "question": "Saat menulis cerita runtut tentang permainan ular naga (Pertama-tama, Lalu, Akhirnya), bagian \"Akhirnya\" cocok diisi dengan ....",
           "options": {
-            "A": "Mengingatkannya dengan sopan agar menutup mulut saat batuk, serta menjaga jarak aman dan mencuci tangan",
-            "B": "Berteriak keras di depannya",
-            "C": "Membuang bukunya ke lantai",
-            "D": "Tidak mencuci tangan sebelum makan"
+            "A": "Penutup permainan atau hasil barisan setelah lagu selesai",
+            "B": "Judul buku di perpustakaan",
+            "C": "Daftar harga makanan",
+            "D": "Nama bulan dalam setahun"
           },
           "answer": "A"
         },
         {
-          "question": "Pada halaman 73, suku kata vokal yang dipelajari bersama huruf k adalah ka, ki, ku, ke, ko. Huruf vokal pada suku kata \"ki\" dan \"ko\" berturut-turut adalah ....",
+          "question": "Manakah urutan suku kata vokal pada Bab 4 yang benar?",
           "options": {
-            "A": "i dan o",
-            "B": "a dan u",
-            "C": "e dan i",
-            "D": "u dan a"
+            "A": "la, li, lu, le, lo",
+            "B": "lo, le, lu, li, la",
+            "C": "li, la, lo, le, lu",
+            "D": "lu, lo, la, li, le"
           },
           "answer": "A"
         },
         {
-          "question": "Jika seorang anak sudah bisa menjelaskan tentang kuman, akibat penularan penyakit, cara agar kuman tidak menyebar, membaca dan menulis suku kata ka-, ki-, ku-, ke-, ko-, serta membedakan makanan bersih dan kotor, ia sudah memenuhi tujuan belajar pada ....",
+          "question": "Jika seorang anak diminta menunjukkan huruf l pada kalimat \"Lalat terbang.\", berapa jumlah huruf l kecil pada kata \"Lalat\"?",
           "options": {
-            "A": "Bab 3: Awas Kuman!",
+            "A": "Satu (di akhir kata)",
+            "B": "Dua (di awal dan akhir)",
+            "C": "Tidak ada",
+            "D": "Tiga"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Dalam latihan menulis Bab 4, menggambar ulang urutan permainan ular naga membantu anak untuk ....",
+          "options": {
+            "A": "Menyusun cerita secara runtut dari awal sampai akhir",
+            "B": "Menghafal rumus matematika",
+            "C": "Mengukur panjang ruangan",
+            "D": "Membedakan uang logam dan kertas"
+          },
+          "answer": "A"
+        },
+        {
+          "question": "Jika seorang siswa sudah bisa menirukan gerak binatang, menjelaskan aturan ular naga dengan sopan, dan membaca suku kata la-, li-, lu-, le-, lo-, ia telah mencapai tujuan pada ....",
+          "options": {
+            "A": "Bab 4: Aku Bisa!",
             "B": "Bab 1: Bunyi Apa?",
             "C": "Bab 2: Ayo, Bermain!",
-            "D": "Bab 5: Teman Baru"
+            "D": "Bab 3: Awas Kuman!"
           },
           "answer": "A"
         },
         {
-          "question": "Urutan kebiasaan hidup bersih yang paling tepat saat pulang bermain dari luar rumah sebelum makan camilan di meja adalah ....",
+          "question": "Manakah contoh perilaku paling tepat saat teman terjatuh ketika bermain ular naga?",
           "options": {
-            "A": "Langsung memegang camilan dengan tangan kotor lalu makan",
-            "B": "Mencuci tangan pakai sabun dan air bersih terlebih dahulu, lalu makan makanan yang bersih",
-            "C": "Mengusap tangan ke baju lalu makan tanpa cuci tangan",
-            "D": "Menyentuh sampah lalu langsung makan buah yang belum dicuci"
+            "A": "Menghentikan gerakan sejenak, menanyakan keadaannya dengan sopan, dan membantu bila perlu",
+            "B": "Menertawakan teman dan terus berlari",
+            "C": "Menyalahkan teman karena tidak memakai sepatu baru",
+            "D": "Meninggalkan barisan tanpa memberi tahu"
           },
-          "answer": "B"
+          "answer": "A"
         }
       ]
     }
   }
 };
-
