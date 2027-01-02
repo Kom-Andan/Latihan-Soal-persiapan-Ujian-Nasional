@@ -39,7 +39,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
     },
      {
       "title": "Level 4 - BAB 4",
-      "description": "Bermain!",
+      "description": "Aku Bisa!",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-4.js",
       "dataId": "bab-4",
       "counts": {
@@ -50,7 +50,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
     },
     {
       "title": "Level 5 - BAB 5",
-      "description": "Ayo, Bermain!",
+      "description": "Teman Baru",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-5.js",
       "dataId": "bab-5",
       "counts": {
@@ -61,7 +61,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
     },
     {
       "title": "Level 6 - BAB 6",
-      "description": "Ayo, Bermain!",
+      "description": "Teman Berbeda",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-6.js",
       "dataId": "bab-6",
       "counts": {
@@ -72,7 +72,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
     },
     {
       "title": "Level 7 - BAB 7",
-      "description": "Ayo, Bermain!",
+      "description": "Aku Ingin",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-7.js",
       "dataId": "bab-7",
       "counts": {
@@ -83,7 +83,7 @@ window.QUIZ_SUBJECT_CATALOGS["kelas-1/bahasa-indonesia"] = {
     },
     {
       "title": "Level 8 - BAB 8",
-      "description": "Ayo, Bermain!",
+      "description": "Di Sekitar Rumah",
       "dataFile": "data/kelas-1/bahasa-indonesia/bab-8.js",
       "dataId": "bab-8",
       "counts": {
