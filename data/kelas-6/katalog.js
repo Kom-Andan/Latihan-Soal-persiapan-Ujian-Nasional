@@ -25,5 +25,5 @@ window.QUIZ_CLASS_CATALOGS["kelas-6"] = [
     "id": "pjok",
     "title": "PJOK",
     "catalog": "data/kelas-6/pjok/katalog.js"
-  },
+  }
 ];
